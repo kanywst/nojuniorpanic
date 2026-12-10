@@ -9,7 +9,7 @@
 		"strList": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/str" } },
 		"person": {
 			"type": "object", "additionalProperties": false, "required": ["avatar", "name"],
-			"properties": { "avatar": { "enum": ["dan", "mia"] }, "name": { "$ref": "#/definitions/str" }, "meta": { "type": "string" } }
+			"properties": { "avatar": { "enum": ["you", "junior"] }, "name": { "$ref": "#/definitions/str" }, "meta": { "type": "string" } }
 		},
 		"chat": {
 			"type": "array", "minItems": 1,
@@ -31,13 +31,14 @@
 		"langLabel": { "$ref": "#/definitions/str" },
 		"example": {
 			"type": "object", "additionalProperties": false,
-			"required": ["heading", "dontLabel", "doLabel", "people", "composer", "dont", "do"],
+			"required": ["heading", "dontLabel", "doLabel", "people", "composer", "search", "dont", "do"],
 			"properties": {
 				"heading": { "$ref": "#/definitions/str" },
 				"setting": { "type": "string" },
 				"dontLabel": { "$ref": "#/definitions/str" },
 				"doLabel": { "$ref": "#/definitions/str" },
 				"composer": { "$ref": "#/definitions/str" },
+				"search": { "$ref": "#/definitions/str" },
 				"people": {
 					"type": "object", "additionalProperties": false, "required": ["you", "junior"],
 					"properties": { "you": { "$ref": "#/definitions/person" }, "junior": { "$ref": "#/definitions/person" } }

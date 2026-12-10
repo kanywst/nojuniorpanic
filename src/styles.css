@@ -443,19 +443,42 @@ h1 { font-size: clamp(1.9rem, 7.5vw, 2.7rem); line-height: 1.1; text-wrap: balan
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 #h-junior:focus { outline: none; }
 
-/* Slack-ish chat mock */
+/* Slack-style chat mock: Slack's own light/dark palette, not the page's */
 .mock { display: flex; flex-direction: column; }
-.slack { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); }
-.slack-head { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
-.slack-head img { width: 20px; height: 20px; border-radius: 5px; }
-.presence { width: 8px; height: 8px; border-radius: 50%; background: #2bac76; }
-.slack-body { flex: 1; padding: 0.6rem 0.7rem 0.2rem; }
-.mock .msg { gap: 0.55rem; margin-bottom: 0.7rem; }
-.mock .avatar { width: 34px; height: 34px; border-radius: 7px; }
-.mock .who { font-weight: 800; font-size: 0.82rem; margin-bottom: 0.05rem; }
-.mock .who time { font-weight: 400; font-size: 0.7rem; color: var(--muted); margin-inline-start: 0.2rem; }
-.mock .bubble { background: none; padding: 0; border-radius: 0; font-size: 0.86rem; }
+.slack {
+	--sl-bg: #ffffff; --sl-fg: #1d1c1d; --sl-muted: #616061; --sl-line: #dddddd; --sl-top: #3f0e40; --sl-blue: #1264a3; --sl-react: #e8f5fa;
+	flex: 1; display: flex; flex-direction: column; border: 1px solid var(--sl-line); border-radius: 8px; overflow: hidden;
+	background: var(--sl-bg); color: var(--sl-fg);
+	font-family: Lato, "Helvetica Neue", Helvetica, "Hiragino Sans", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+	.slack { --sl-bg: #1a1d21; --sl-fg: #d1d2d3; --sl-muted: #ababad; --sl-line: #35373b; --sl-top: #19171d; --sl-blue: #1d9bd1; --sl-react: #1d3a4a; }
+}
+.slack-top { background: var(--sl-top); padding: 0.35rem 0.6rem; display: flex; justify-content: center; }
+.slack-search { display: flex; align-items: center; gap: 0.35rem; width: 75%; padding: 0.15rem 0.5rem; border-radius: 5px; background: rgb(255 255 255 / 0.2); color: rgb(255 255 255 / 0.85); font-size: 0.68rem; }
+.slack-head { display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--sl-line); font-size: 0.92rem; }
+.slack-head b { font-weight: 900; }
+.slack-head-avatar { position: relative; line-height: 0; }
+.slack-head-avatar img { width: 24px; height: 24px; border-radius: 5px; object-fit: cover; }
+.presence { position: absolute; right: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: #2bac76; border: 2px solid var(--sl-bg); }
+.chev { color: var(--sl-muted); }
+.slack-body { flex: 1; padding: 0.7rem 0.75rem 0.2rem; }
+.mock .msg { gap: 0.55rem; margin-bottom: 0.75rem; }
+.mock .avatar { width: 36px; height: 36px; border-radius: 8px; }
+.mock .who { font-weight: 900; font-size: 0.86rem; margin-bottom: 0.05rem; color: var(--sl-fg); }
+.mock .who i { color: var(--sl-muted); }
+.mock .who time { font-weight: 400; font-size: 0.7rem; color: var(--sl-muted); margin-inline-start: 0.25rem; }
+.mock .bubble { background: none; padding: 0; border-radius: 0; font-size: 0.88rem; line-height: 1.46; color: var(--sl-fg); }
+.mock .inner { color: var(--sl-muted); }
 .reactions { display: flex; gap: 0.3rem; margin-top: 0.3rem; }
-.reaction { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.05rem 0.45rem; border: 1px solid #1d9bd1; background: color-mix(in srgb, #1d9bd1 12%, transparent); border-radius: 999px; font-size: 0.75rem; line-height: 1.5; color: var(--fg); }
+.reaction { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.05rem 0.45rem; border: 1px solid var(--sl-blue); background: var(--sl-react); border-radius: 999px; font-size: 0.75rem; line-height: 1.5; color: var(--sl-blue); font-weight: 700; }
 .reaction img { width: 16px; height: 16px; }
-.slack-composer { margin: 0 0.7rem 0.7rem; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 7px; font-size: 0.78rem; color: var(--muted); }
+.slack-composer { margin: 0 0.75rem 0.75rem; border: 1px solid var(--sl-line); border-radius: 8px; font-size: 0.78rem; color: var(--sl-muted); }
+.slack-tools, .slack-actions { display: flex; align-items: center; gap: 0.7rem; padding: 0.3rem 0.55rem; font-size: 0.72rem; }
+.slack-tools { background: color-mix(in srgb, var(--sl-fg) 4%, transparent); border-radius: 8px 8px 0 0; }
+.slack-tools .sep { width: 1px; height: 0.9rem; background: var(--sl-line); }
+.slack-input { padding: 0.35rem 0.6rem; }
+.slack-actions .plus { display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: color-mix(in srgb, var(--sl-fg) 10%, transparent); }
+.slack-actions .send { margin-inline-start: auto; color: var(--sl-muted); }
+html:lang(ja) .mock .bubble { word-break: auto-phrase; }
+html:lang(ja) .mock .who, html:lang(ja) .slack-head b { font-weight: 700; }

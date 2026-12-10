@@ -14,14 +14,13 @@ example:
   doLabel: ✓ こうする
   people:
     you:
-      avatar: dan
-      name: 田中
-      meta: （あなた）
+      avatar: you
+      name: あなた
     junior:
-      avatar: mia
-      name: 佐藤
-      meta: （後輩）
-  composer: 佐藤 へのメッセージ
+      avatar: junior
+      name: 後輩
+  composer: 後輩 へのメッセージ
+  search: Acme を検索
   dont:
     - who: you
       time: "15:42"
@@ -39,9 +38,9 @@ example:
       text: いえ、たまたま調べてただけです
       reactions:
         - emoji: "🙏"
-          label: 田中 が 🙏 でリアクション
+          label: あなた が 合掌 でリアクション
         - emoji: ":no_junior_panic:"
-          label: 田中 が no_junior_panic でリアクション
+          label: あなた が no_junior_panic でリアクション
 
 reasonsIntro: "知っておくといいこと:"
 reasons:
@@ -71,7 +70,7 @@ share:
   prompt: 後輩のことで焦ってる人に送ってみて。自分あてでもいい。
   copyLabel: リンクをコピー
   copiedLabel: コピーした
-  secondary: "Slackで言うなら、画像を保存してカスタム絵文字に登録して使って:"
+  secondary: "Slackで言うなら、クリックで画像を保存して、カスタム絵文字に登録して使って:"
   emojiDownloadTitle: Slackの絵文字に登録するPNGをダウンロード
 
 juniorView:

@@ -43,11 +43,12 @@ The logo, social cards, favicons and Slack emoji are drawn as SVG in `art/`.
 After editing one, run `art/render.sh` (needs `rsvg-convert`) to regenerate
 the PNGs in `src/img/`.
 
-The chat avatars are stock photos by Vitaly Gariev on Unsplash
-([Dan](https://unsplash.com/photos/w7gp6ON9UvM),
-[Mia](https://unsplash.com/photos/Xe-turIIQoE)), used under the
-[Unsplash License](https://unsplash.com/license). The people in them are
-models, not the characters.
+The chat avatars (`src/img/you.jpg`, `src/img/junior.jpg`) are stock photos by
+Vitaly Gariev on Unsplash ([you](https://unsplash.com/photos/w7gp6ON9UvM),
+[junior](https://unsplash.com/photos/Xe-turIIQoE)), used under the
+[Unsplash License](https://unsplash.com/license), cropped to the face and
+resized to 256×256. `render.sh` doesn't regenerate them. The people in them
+are models.
 
 ## Inspired by
 

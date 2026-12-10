@@ -66,14 +66,15 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 						<div class="mock {{ side }}">
 							<span class="mock-label">{{ e.dontLabel if side == "dont" else e.doLabel }}</span>
 							<div class="slack">
-								<div class="slack-head"><img src="/img/{{ e.people.junior.avatar }}.jpg" alt="" width="20" height="20"><b>{{ e.people.junior.name }}</b><span class="presence" aria-hidden="true"></span></div>
+								<div class="slack-top" aria-hidden="true"><span class="slack-search"><svg viewBox="0 0 16 16" width="12" height="12"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ e.search }}</span></div>
+								<div class="slack-head" aria-hidden="true"><span class="slack-head-avatar"><img src="/img/{{ e.people.junior.avatar }}.jpg" alt="" width="24" height="24"><span class="presence"></span></span><b>{{ e.people.junior.name }}</b><svg class="chev" viewBox="0 0 10 10" width="10" height="10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
 								<div class="slack-body">
 									{%- for m in e[side] %}
 									{%- set p = e.people[m.who] %}
 									<div class="msg">
 										<img class="avatar" src="/img/{{ p.avatar }}.jpg" alt="" width="34" height="34">
 										<div>
-											<div class="who">{{ p.name }}{% if p.meta %} <i>{{ p.meta }}</i>{% endif %} <time>{{ m.time }}</time></div>
+											<div class="who">{{ p.name }}{% if p.meta %}{% if t.lang != "ja" %} {% endif %}<i>{{ p.meta }}</i>{% endif %} <time>{{ m.time }}</time></div>
 											<div class="bubble">{{ m.text }}</div>
 											{%- if m.reactions %}
 											<div class="reactions">
@@ -87,7 +88,11 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 									</div>
 									{%- endfor %}
 								</div>
-								<div class="slack-composer" aria-hidden="true">{{ e.composer }}</div>
+								<div class="slack-composer" aria-hidden="true">
+									<div class="slack-tools"><b>B</b><i>I</i><s>S</s><span class="sep"></span><span>🔗</span><span>☰</span><span>&lt;/&gt;</span></div>
+									<div class="slack-input">{{ e.composer }}</div>
+									<div class="slack-actions"><span class="plus">+</span><span>Aa</span><span>☺</span><span>@</span><span class="send"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M2 2.5 14 8 2 13.5 3.5 8z" fill="currentColor"/></svg></span></div>
+								</div>
 							</div>
 						</div>
 						{%- endfor %}

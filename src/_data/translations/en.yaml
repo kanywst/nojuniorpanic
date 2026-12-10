@@ -16,14 +16,13 @@ example:
   doLabel: ✓ Do
   people:
     you:
-      avatar: dan
-      name: Dan
-      meta: (you)
+      avatar: you
+      name: You
     junior:
-      avatar: mia
-      name: Mia
-      meta: (your junior)
-  composer: Message Mia
+      avatar: junior
+      name: Your junior
+  composer: Message Your junior
+  search: Search Acme
   dont:
     - who: you
       time: 3:42 PM
@@ -41,9 +40,9 @@ example:
       text: No worries, I'd just happened to look into it.
       reactions:
         - emoji: "🙏"
-          label: "Dan reacted with folded hands"
+          label: "You reacted with folded hands"
         - emoji: ":no_junior_panic:"
-          label: "Dan reacted with no_junior_panic"
+          label: "You reacted with no_junior_panic"
 
 reasonsIntro: "Worth knowing:"
 reasons:
@@ -81,7 +80,7 @@ share:
   prompt: Know someone anxious about a junior? Send it their way. It's fine if it's you.
   copyLabel: Copy link
   copiedLabel: Copied!
-  secondary: "Or say it in Slack. Save one of these and add it to your workspace as a custom emoji:"
+  secondary: "Or say it in Slack. Click one to download it, then add it to your workspace as a custom emoji:"
   emojiDownloadTitle: Download the PNG to add as a Slack emoji
 
 juniorView:
