@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>後輩が優秀。で？</title>
+<meta name="claude:search" content="後輩や新卒が優秀すぎて不安な中堅エンジニア向けの、一枚ものの励ましページ。不安を選ぶと「そんなもんだろ」「不安になりすぎ」「でもこれは大事」の判定が出て、5年分の経験を棚卸しするチェックリストと、びしっと一言をコピーできるボタンがある。No Meat Proxy や Don't ask to ask のような、やりがち／こうするを並べた説教サイトのパロディ。">
+<meta name="description" content="後輩が優秀なのは、チームが勝ってる証拠。おまえが負けてる証拠じゃない。">
+<style>
+/*
+VOICE: 先輩が肩を叩きながら言う、短くて雑で、でも本気の説教。
+IDEA: No Meat Proxy / nohello 系の「やりがち ✕ / こうする ✓」一枚もの説教ページ。
+PICTURE: 不安を選ぶと判定カードが出るチェッカーと、Slack・レビューのモック。
+COLOUR and TYPE: 元ネタ準拠。オフホワイトに墨、赤＝やりがち、緑＝こうする、藍＝大事。システムフォント。
+LAYOUT: 720px の一列。モックは2列、600px 未満で縦積み。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fafaf8,#17181a);--fg:light-dark(#1a1a1a,#eaeaea);--muted:light-dark(#5a5a5a,#a3a3a3);
+--bad:light-dark(#b3391f,#e2725b);--good:light-dark(#1f7a3d,#4caf6f);--warn:light-dark(#2457a6,#7aa7ea);
+--border:light-dark(#ddd8cc,#33343a);--card:light-dark(#fff,#202124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;overflow-x:clip;word-break:normal;line-break:strict}
+main{max-width:720px;margin:0 auto;padding:4rem 1.25rem 3rem}
+a{color:var(--bad)}
+.brand{display:flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
+.brand svg{width:2.8rem;height:2.8rem;flex:none}
+h1{font-size:clamp(2rem,7vw,2.7rem);margin:0;letter-spacing:-.01em;line-height:1.1}
+.hook{font-size:1.15rem;color:var(--muted);margin:0 0 2.5rem;text-wrap:balance}
+p{font-size:.95rem;color:var(--muted);margin:.9rem 0 0}
+h3,.sub{font-size:1.3rem;font-weight:700;color:var(--muted);margin:0 0 .7rem;line-height:1.4;text-wrap:balance}
+section{margin-top:3rem}
+/* checker */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;font-size:.9rem;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed=true]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.chip:focus-visible,.btn:focus-visible,.check input:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+.verdicts{display:grid;gap:.8rem;margin-top:1rem}
+.verdict{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:1rem 1.1rem;animation:pop .25s ease-out}
+.verdict .tag{display:inline-block;font-weight:700;font-size:.85rem;margin-bottom:.3rem}
+.verdict .q{font-weight:700;font-size:1.02rem;margin:0}
+.verdict p{margin-top:.4rem;color:var(--fg);font-size:.93rem}
+.t-chill .tag{color:var(--good)}.t-meh .tag{color:var(--bad)}.t-imp .tag{color:var(--warn)}
+.t-chill{border-left:4px solid var(--good)}.t-meh{border-left:4px solid var(--bad)}.t-imp{border-left:4px solid var(--warn)}
+.empty{border:1px dashed var(--border);border-radius:10px;padding:1rem;font-size:.9rem;color:var(--muted);margin:0}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.verdict{animation:none}}
+/* mocks (No Meat Proxy 由来) */
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+@media(min-width:600px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mock{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:.9rem}
+.label{display:block;font-weight:700;font-size:.82rem;margin-bottom:.7rem}
+.dont .label{color:var(--bad)}.do .label{color:var(--good)}
+.msg{display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.6rem}
+.av{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#fff}
+.av.k{background:#3f8f74}.av.s{background:#6b6f80}
+.who{font-weight:700;font-size:.78rem;margin-bottom:.15rem}
+.who i{font-style:normal;font-weight:400;color:var(--muted)}
+.bubble{background:var(--bg);border-radius:8px;padding:.45rem .65rem;font-size:.86rem;line-height:1.55}
+.inner{font-size:.78rem;color:var(--muted);margin:.2rem 0 0;font-style:italic}
+.review{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;line-height:1.55;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.dl{padding:.1rem .65rem;white-space:pre;color:var(--muted);background:var(--bg);overflow-x:auto}
+.dl.add{background:rgba(76,175,111,.16);color:var(--fg)}
+.thread{background:var(--card);border-block:1px solid var(--border);padding:.6rem .65rem;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:.84rem;line-height:1.55}
+.thread .msg:last-child{margin-bottom:0}
+.notes{font-size:.93rem;color:var(--muted);margin:.5rem 0 0;padding-inline-start:1.2rem}
+.notes li{margin-bottom:.25rem}
+.lists{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;margin-top:.9rem}
+@media(min-width:600px){.lists{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}}
+.lists p:first-child{margin-top:0}
+.mk{list-style:none;padding:0}
+.mk li{position:relative;padding-inline-start:1.5rem}
+.mk li::before{position:absolute;inset-inline-start:0;font-weight:700}
+.mk.x li::before{content:"✕";color:var(--bad)}
+.mk.o li::before{content:"✓";color:var(--good)}
+.mk.i li::before{content:"!";color:var(--warn);inset-inline-start:.3rem}
+.closing{color:var(--fg);font-weight:700}
+/* inventory */
+.checks{display:grid;gap:.1rem;margin-top:.6rem}
+.check{display:flex;gap:.7rem;align-items:center;min-height:44px;padding:.3rem .2rem;border-bottom:1px solid var(--border);cursor:pointer;font-size:.95rem}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--good)}
+.meter{margin-top:1.2rem;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:1rem 1.1rem}
+.bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden;margin:.5rem 0 .2rem}
+.bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.score{font-size:1.6rem;font-weight:800;line-height:1.1}
+.score small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.meter p{color:var(--fg);margin-top:.4rem}
+/* one-liner */
+.share{margin-top:3.5rem;padding:2rem 1rem;text-align:center;border-block:1px dashed var(--border)}
+.share .sub{color:var(--fg);font-size:1rem;margin-bottom:1rem}
+.line{font-size:clamp(1.25rem,4.5vw,1.6rem);font-weight:800;color:var(--fg);line-height:1.45;margin:0 auto 1.3rem;max-width:30em;text-wrap:balance;min-height:2.9em}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-size:.92rem;font-weight:700;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:.55rem 1.3rem;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--bad);color:var(--bad)}
+.btn.ok{border-color:var(--good);color:var(--good)}
+footer{padding-top:1.5rem}
+footer p{font-size:.88rem}
+footer ul{list-style:none;padding:0;margin:.4rem 0 1rem;font-size:.88rem}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="var(--fg)"/><text x="24" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="var(--bg)" font-family="-apple-system,'Hiragino Sans',sans-serif">で？</text></svg>
+    <h1>後輩が優秀。で？</h1>
+  </div>
+  <p class="hook">後輩が優秀なのは、チームが勝ってる証拠。おまえが負けてる証拠じゃない。</p>
+
+  <section aria-labelledby="h-check">
+    <h3 id="h-check">いまの不安、どれ？（いくつでも）</h3>
+    <div class="chips" id="chips"></div>
+    <div class="verdicts" id="verdicts" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h3>鋭い指摘に張り合うな。文脈を足せ</h3>
+    <div class="pair">
+      <div class="mock dont">
+        <span class="label">✕ やりがち</span>
+        <div class="msg"><div class="av k">新</div><div><div class="who">新卒 <i>入社4ヶ月</i></div><div class="bubble">このリトライ、毎回冪等キー作り直してません？ タイムアウト後に再送したら二重課金ありえる気がします</div></div></div>
+        <div class="msg"><div class="av s">俺</div><div><div class="who">おまえ <i>5年目</i></div><div class="bubble">あーそれね、把握してる。あとで見とく 👍</div><p class="inner">（把握してない。心臓バクバク）</p></div></div>
+      </div>
+      <div class="mock do">
+        <span class="label">✓ こうする</span>
+        <div class="msg"><div class="av k">新</div><div><div class="who">新卒 <i>入社4ヶ月</i></div><div class="bubble">このリトライ、毎回冪等キー作り直してません？ タイムアウト後に再送したら二重課金ありえる気がします</div></div></div>
+        <div class="msg"><div class="av s">俺</div><div><div class="who">おまえ <i>5年目</i></div><div class="bubble">ほんとだ、鋭い。決済側は2年前の障害でキーの有効期限が24hになってて、経緯は障害報告にある。それ読んでから直そう。PR出して、レビューする</div></div></div>
+      </div>
+    </div>
+    <p>後輩の鋭さと同じ土俵で勝つ必要はない。指摘が正しいなら「正しい」と言って、おまえしか知らない文脈（なぜこうなってるか、過去に何が燃えたか、誰が持ってるか）を一枚足せばいい。それは入社4ヶ月では物理的に持てない。それが5年目の仕事だ。</p>
+    <p>張り合うと：</p>
+    <ul class="notes">
+      <li>知ったかは、だいたい2週間以内にバレる。</li>
+      <li>後輩が次から指摘しなくなる。チームが損する。</li>
+      <li>いちばん学べる相手から、学ぶ機会を自分で捨てることになる。</li>
+    </ul>
+    <div class="lists">
+      <div><p>ほかにもやめとけ：</p><ul class="notes mk x"><li>後輩の指摘を「経験が浅いから」で流す。</li><li>知らない話題になったら黙る。</li><li>夜中にこっそり同じ本を読んで追いつこうとする（読むのはいい、こっそりがよくない）。</li></ul></div>
+      <div><p>かわりにこうしろ：</p><ul class="notes mk o"><li>「それ知らない、教えて」を普通に言う。</li><li>良い指摘はみんなの前で褒める。</li><li>後輩の知識 × おまえの文脈で、一緒に直す。</li></ul></div>
+    </div>
+    <p class="closing">勝ち負けじゃない。足し算をしろ。</p>
+  </section>
+
+  <section>
+    <h3>後輩のほうがコードがうまくても、レビューの価値はゼロにならない</h3>
+    <div class="pair">
+      <div class="mock dont">
+        <span class="label">✕ やりがち</span>
+        <div class="review">
+          <div class="dl">  async function getUser(id) {</div>
+          <div class="dl add">+   const hit = await cache.get(id);</div>
+          <div class="dl add">+   if (hit) return hit;</div>
+          <div class="dl add">+   const u = await db.findUser(id);</div>
+          <div class="dl add">+   await cache.set(id, u, 3600);</div>
+          <div class="dl add">+   return u;</div>
+          <div class="thread"><div class="msg"><div class="av s">俺</div><div><div class="who">おまえ</div>LGTM 👍 きれい！</div></div></div>
+          <div class="dl">  }</div>
+        </div>
+      </div>
+      <div class="mock do">
+        <span class="label">✓ こうする</span>
+        <div class="review">
+          <div class="dl">  async function getUser(id) {</div>
+          <div class="dl add">+   const hit = await cache.get(id);</div>
+          <div class="dl add">+   if (hit) return hit;</div>
+          <div class="dl add">+   const u = await db.findUser(id);</div>
+          <div class="dl add">+   await cache.set(id, u, 3600);</div>
+          <div class="dl add">+   return u;</div>
+          <div class="thread"><div class="msg"><div class="av s">俺</div><div><div class="who">おまえ</div>書き方はきれい。ただ user に権限も乗ってて、退職者のアクセスは即時で切る要件がある。TTL 1時間だと最大1時間残る。権限変更時に消す経路、足せる？</div></div></div>
+          <div class="dl">  }</div>
+        </div>
+      </div>
+    </div>
+    <p>コードの書き方で後輩に勝てなくても、全然いい。5年目のレビューが見るべきは「書き方」より「それがこの会社のどこを壊すか」だ。要件の裏、運用の癖、過去の事故。それはドキュメントより、おまえの頭に入ってることのほうが多い。</p>
+    <div class="lists">
+      <div><p>やめとけ：</p><ul class="notes mk x"><li>うまいコードにビビって LGTM だけ押す。</li><li>重箱の隅（命名とか）でマウントを取りにいく。</li></ul></div>
+      <div><p>こうしろ：</p><ul class="notes mk o"><li>仕様・運用・障害の観点で1個でも刺す。</li><li>知ってる経緯はコメントかドキュメントに残す。</li></ul></div>
+    </div>
+    <p class="closing">おまえのレビューは、まだ必要とされてる。</p>
+  </section>
+
+  <section aria-labelledby="h-inv">
+    <h3 id="h-inv">5年分の棚卸し。新卒が（まだ）持ってないもの</h3>
+    <p>やったことがあるものにチェック。盛るな、でも謙遜もするな。</p>
+    <div class="checks" id="checks"></div>
+    <div class="meter" aria-live="polite">
+      <div class="score" id="score">0 <small>/ 10</small></div>
+      <div class="bar"><i id="fill"></i></div>
+      <p id="msg"></p>
+    </div>
+  </section>
+
+  <section>
+    <h3>でも、これは大事だぜ</h3>
+    <ul class="notes mk i">
+      <li><b>学ぶのを止めたら、そのときは本当に抜かれる。</b>不安になるのは止まってない証拠。止まった人は不安にすらならない。プライドより速度。後輩から普通に学べ。</li>
+      <li><b>経験は言語化しないと、評価上は存在しない。</b>上の棚卸しで付いたチェックを、次の1on1か評価面談でそのまま言え。</li>
+      <li><b>AIは使い倒せ。</b>後輩が AI で速いなら、おまえは AI に文脈を食わせて速くなれ。調べる速さの差はもう縮んでる。差がつくのは「何を調べるか」と「どれを信じるか」だ。</li>
+      <li><b>比べるなら、5年前の自分と比べろ。</b>選び抜かれた新卒の、いちばん鋭い瞬間と比べるのは、ハイライト集と自分の舞台裏を比べてるのと同じ。</li>
+      <li><b>ずっと眠れないくらいしんどいなら、それはもう気合の問題じゃない。</b>上長か産業医か、信頼できる人に話せ。それは弱さじゃなくて保守運用だ。</li>
+    </ul>
+  </section>
+
+  <section class="share">
+    <p class="sub">びしっと一言：</p>
+    <p class="line" id="line"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="next">もう一発</button>
+      <button type="button" class="btn" id="copy">コピーして後輩に負けてる同期に送る</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>元ネタ（デザインもやり口もほぼパクった）：</p>
+    <ul>
+      <li><a href="https://nomeatproxy.com/">No Meat Proxy</a>（<a href="https://github.com/atomfinger/nomeatproxy">GitHub</a>, MIT）</li>
+      <li><a href="https://dontasktoask.com/">Don't ask to ask, just ask</a></li>
+      <li><a href="https://nohello.net/">No Hello</a></li>
+    </ul>
+    <p><small>（自作自演です。自分を励ますために作った。半分は AI と書いた。後輩は本当に優秀。）</small></p>
+  </footer>
+</main>
+<script>
+{
+const A=[
+ {q:"新卒なのに、自分より鋭い",t:"meh",v:"そんなもんだろ",b:"採用を絞ってるなら、来てるのは選び抜かれた上澄みだ。上澄みの新卒が鋭いのは仕様。比べる相手を間違えてる。鋭い新卒がいるのは、チームとしては純粋にラッキーだ。"},
+ {q:"インプットが速すぎて、ついていけない",t:"chill",v:"不安になりすぎ",b:"新卒の今の仕事はインプットそのもの。おまえの今の仕事はアウトプットと判断だ。走ってるレーンが違う。インプットの速さと、プロダクトを前に進める力は別物。"},
+ {q:"後輩に知らないことを聞かれるのが怖い",t:"imp",v:"でもこれは大事",b:"「知らない。一緒に調べよう」を言えるかどうかで、5年目の信用は決まる。知ったかぶりは、信用を削るいちばん速いルートだ。知らないと言える先輩のほうが、後輩は質問しやすい。"},
+ {q:"5年やって、何も積み上がってない気がする",t:"chill",v:"不安になりすぎ",b:"積み上がったものは見えにくいだけ。障害で落ち着いていられる、誰に聞けばいいか知ってる、やらない判断ができる。全部経験だ。下の棚卸しをやれ。たぶん思ってるより付く。"},
+ {q:"後輩に負けてたら恥ずかしい",t:"meh",v:"そんなもんだろ",b:"何の試合に出てるつもりだ？ 評価されるのはチームの成果と、人を伸ばせたかどうか。後輩に抜かれる先輩は、だいたい良い先輩。抜かれまいと足を引っ張る先輩が、いちばん恥ずかしい。"},
+ {q:"AIのせいで、経験の差が消えた気がする",t:"imp",v:"でもこれは大事",b:"知識の差は縮む。これはマジ。だから差は判断・責任・文脈に寄っていく。言い換えると、AIを使い倒してない5年目は本当に置いていかれる。今日から使え。不安は行動で消せ。"},
+ {q:"自分はエンジニアに向いてないのかも",t:"chill",v:"不安になりすぎ",b:"向いてない人は5年もたない。そして「自分は大したことない」感覚は、わりと実力のある人ほど持ってるものだ。その感覚を、向いてない証拠として扱うな。"},
+ {q:"後輩に教えられることがもうない",t:"imp",v:"でもこれは大事",b:"技術を教える必要はない。教えるのは、社内の地図（誰が何を持ってるか）、過去の事故、通し方、断り方。それは本にもAIにも載ってない。おまえにしか渡せない。"}
+];
+const C=["本番障害の一次対応をしたことがある","「この仕様なんでこうなってるの？」に経緯で答えられる","誰に聞けば早いか分かる人が、他部署に3人以上いる","「それはやらない」と言って止めたことがある","見積もりが外れる理由を説明できる","自分が書いたコードを、自分で消したことがある","新人や後輩のオンボーディングをやったことがある","燃えかけた案件を着地させたことがある","他チームと揉めた仕様を落としどころに持っていった","3年前の自分のコードを見て「うわっ」と思える"];
+const M=[[0,"0なら、まだ5年目じゃないか、謙遜しすぎ。もう一回見ろ。"],[1,"少なくても、それは新卒が持ってないもの。ゼロじゃない。"],[4,"十分持ってる。これを言語化できてないだけだ。"],[7,"普通に強い。不安になってる暇があったら、これを後輩に渡せ。"],[10,"全部付いた。おまえは後輩の脅威じゃなくて、後輩の財産だ。"]];
+const L=["後輩が優秀？ チームの勝ちだ。おまえは何も失ってない。","比べるなら、5年前の自分と比べろ。","「知らない、教えて」を言える5年目は強い。","鋭さは才能。文脈は経験。両方あるチームが最強。","抜かれる先輩は良い先輩。足を引っ張る先輩は最悪の先輩。","不安になるのは止まってない証拠だ。","知識はAIで並ぶ。判断と責任はまだ人間が持ってる。","ハイライト集と自分の舞台裏を比べるな。","経験は言語化しないと存在しない。今日書け。","勝ち負けじゃない。足し算だ。"];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const cls={meh:"t-meh",chill:"t-chill",imp:"t-imp"};
+let picked=store.get("kp-picked",[]);let done=store.get("kp-done",[]);
+function renderChips(){
+  $("chips").innerHTML=A.map((a,i)=>`<button type="button" class="chip" id="c${i}" data-i="${i}" aria-pressed="${picked.includes(i)}">${a.q}</button>`).join("");
+  $("verdicts").innerHTML=picked.length?picked.map(i=>{const a=A[i];return `<div class="verdict ${cls[a.t]}"><span class="tag">${a.v}</span><p class="q">「${a.q}」</p><p>${a.b}</p></div>`}).join(""):`<p class="empty">選ぶと、ここに判定が出る。全部選んでもいい。</p>`;
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const i=+b.dataset.i;picked=picked.includes(i)?picked.filter(x=>x!==i):[...picked,i];store.set("kp-picked",picked);renderChips();$("c"+i).focus()});
+function renderChecks(){
+  $("checks").innerHTML=C.map((c,i)=>`<label class="check"><input type="checkbox" id="k${i}" data-i="${i}" ${done.includes(i)?"checked":""}><span>${c}</span></label>`).join("");
+  score();
+}
+function score(){const n=done.length;$("score").innerHTML=`${n} <small>/ ${C.length}</small>`;$("fill").style.width=n/C.length*100+"%";let m=M[0][1];for(const [t,s] of M)if(n>=t)m=s;$("msg").textContent=m}
+$("checks").addEventListener("change",e=>{const i=+e.target.dataset.i;done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set("kp-done",done);score()});
+let li=Math.floor(Math.random()*L.length);
+function line(){$("line").textContent=L[li]}
+$("next").addEventListener("click",()=>{li=(li+1+Math.floor(Math.random()*(L.length-1)))%L.length;line()});
+const cp=$("copy"),cpl=cp.textContent;let tm;
+$("copy").addEventListener("click",()=>{const t=L[li];const ok=()=>{clearTimeout(tm);cp.textContent="コピーした";cp.classList.add("ok");tm=setTimeout(()=>{cp.textContent=cpl;cp.classList.remove("ok")},1800)};
+  const fb=()=>{const h=document.createElement("textarea");h.value=t;h.style.position="fixed";h.style.opacity="0";document.body.appendChild(h);h.select();let r=false;try{r=document.execCommand("copy")}catch(e){}h.remove();if(r)ok();else{cp.textContent="コピーできなかった。上の文を選択してくれ"}};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}});
+renderChips();renderChecks();line();
+}
+</script>
+</body>
+</html>
