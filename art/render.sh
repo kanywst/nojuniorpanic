@@ -5,8 +5,6 @@ cd "$(dirname "$0")"
 out=../src/img
 mkdir -p "$out/emoji"
 rsvg-convert -w 512 logo.svg -o "$out/logo.png"
-rsvg-convert -w 256 dan.svg -o "$out/dan.png"
-rsvg-convert -w 256 mia.svg -o "$out/mia.png"
 rsvg-convert -w 1200 -h 630 card-en.svg -o "$out/social-card.png"
 rsvg-convert -w 1200 -h 630 card-ja.svg -o "$out/social-card-ja.png"
 rsvg-convert -w 32 logo.svg -o "$out/favicon-32x32.png"

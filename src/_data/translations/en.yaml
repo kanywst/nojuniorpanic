@@ -81,8 +81,8 @@ share:
   prompt: Know someone anxious about a junior? Send it their way. It's fine if it's you.
   copyLabel: Copy link
   copiedLabel: Copied!
-  secondary: "Or say it in Slack. Grab an emoji:"
-  emojiDownloadTitle: Download
+  secondary: "Or say it in Slack. Save one of these and add it to your workspace as a custom emoji:"
+  emojiDownloadTitle: Download the PNG to add as a Slack emoji
 
 juniorView:
   sourceHint: "psst. Type junior anywhere on the page, or add #junior to the URL."

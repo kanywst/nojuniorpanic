@@ -71,8 +71,8 @@ share:
   prompt: 後輩のことで焦ってる人に送ってみて。自分あてでもいい。
   copyLabel: リンクをコピー
   copiedLabel: コピーした
-  secondary: "Slackで言うなら、絵文字もどうぞ:"
-  emojiDownloadTitle: ダウンロード
+  secondary: "Slackで言うなら、画像を保存してカスタム絵文字に登録して使って:"
+  emojiDownloadTitle: Slackの絵文字に登録するPNGをダウンロード
 
 juniorView:
   sourceHint: "psst. ページのどこかで junior とタイプするか、URL に #junior を付けてみて。"
