@@ -15,11 +15,12 @@ example:
   people:
     you:
       avatar: you
-      name: あなた
+      name: グレッグ
+      meta: （あなた）
     junior:
       avatar: junior
-      name: 後輩
-  composer: 後輩 へのメッセージ
+      name: ネイト
+  composer: ネイト へのメッセージ
   search: Acme を検索
   dont:
     - who: you
@@ -38,9 +39,9 @@ example:
       text: いえ、たまたま調べてただけです
       reactions:
         - emoji: "🙏"
-          label: あなた が 合掌 でリアクション
+          label: グレッグ が 合掌 でリアクション
         - emoji: ":no_junior_panic:"
-          label: あなた が no_junior_panic でリアクション
+          label: グレッグ が no_junior_panic でリアクション
 
 reasonsIntro: "知っておくといいこと:"
 reasons:

@@ -45,7 +45,7 @@ the PNGs in `src/img/`.
 
 The chat avatars (`src/img/you.jpg`, `src/img/junior.jpg`) are stock photos by
 Vitaly Gariev on Unsplash ([you](https://unsplash.com/photos/w7gp6ON9UvM),
-[junior](https://unsplash.com/photos/Xe-turIIQoE)), used under the
+[junior](https://unsplash.com/photos/ZMvGLiSDtGs)), used under the
 [Unsplash License](https://unsplash.com/license), cropped to the face and
 resized to 256×256. `render.sh` doesn't regenerate them. The people in them
 are models.

@@ -17,11 +17,12 @@ example:
   people:
     you:
       avatar: you
-      name: You
+      name: Greg
+      meta: (you)
     junior:
       avatar: junior
-      name: Your junior
-  composer: Message Your junior
+      name: Nate
+  composer: Message Nate
   search: Search Acme
   dont:
     - who: you
@@ -40,9 +41,9 @@ example:
       text: No worries, I'd just happened to look into it.
       reactions:
         - emoji: "🙏"
-          label: "You reacted with folded hands"
+          label: "Greg reacted with folded hands"
         - emoji: ":no_junior_panic:"
-          label: "You reacted with no_junior_panic"
+          label: "Greg reacted with no_junior_panic"
 
 reasonsIntro: "Worth knowing:"
 reasons:
