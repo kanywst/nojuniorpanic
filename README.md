@@ -1,20 +1,38 @@
-# 後輩が優秀。で？
+# No Junior Panic
 
-後輩や新卒が優秀すぎて不安な中堅エンジニア向けの、一枚ものの励ましページ。
+Your junior is brilliant. So what?
 
-- 不安を選ぶと「そんなもんだろ / 不安になりすぎ / でもこれは大事」の判定が出る
-- 「やりがち ✕ / こうする ✓」の Slack とコードレビューのモック
-- 5年分の経験の棚卸しチェックリスト (localStorage に保存)
-- びしっと一言 (コピーできる)
+A one-page site for mid-career engineers who feel outpaced by sharp new grads: stop the rigged
+comparison, get mad at the scoreboard instead of the junior, and trade your context for their
+tools. Every number on the page links to its source.
 
-ビルド不要。`index.html` をそのまま開くか、静的ホスティングに置く。
+English at `/`, Japanese at `/ja/`.
+
+## Running locally
 
 ```bash
-python3 -m http.server 8765
+npm install
+npm run serve
 ```
 
-## 元ネタ
+Then open `http://localhost:8080`. `npm run build` writes a static build to `_site/`, and
+`npm test` checks every translation against `schema/translation.schema.json`.
 
-- [No Meat Proxy](https://github.com/atomfinger/nomeatproxy) (MIT) — デザインと構成
+## Translations
+
+Copy `src/_data/translations/en.yaml` to `<code>.yaml`, translate the values, add an entry to
+`src/_data/languages.json`, and run `npm test`. The tests require every locale to keep the same
+number and order of checker items, inventory items and evidence entries, because the page saves
+choices by position.
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds with the Pages base path and deploys to GitHub Pages on every
+push to `main`.
+
+## Inspired by
+
+- [No Meat Proxy](https://github.com/atomfinger/nomeatproxy) (MIT): the layout, stylesheet and
+  build setup are adapted from it.
 - [Don't ask to ask, just ask](https://dontasktoask.com/)
-- [No Hello](https://github.com/nohello-net/site)
+- [No Hello](https://nohello.net/)

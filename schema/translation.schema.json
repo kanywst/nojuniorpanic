@@ -1,0 +1,551 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "translation.schema.json",
+	"title": "Translation",
+	"type": "object",
+	"additionalProperties": false,
+	"definitions": {
+		"str": {
+			"type": "string",
+			"minLength": 1
+		},
+		"strList": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"$ref": "#/definitions/str"
+			}
+		},
+		"person": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"initial",
+				"name"
+			],
+			"properties": {
+				"initial": {
+					"$ref": "#/definitions/str"
+				},
+				"name": {
+					"$ref": "#/definitions/str"
+				},
+				"meta": {
+					"type": "string"
+				}
+			}
+		},
+		"link": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"text",
+				"url"
+			],
+			"properties": {
+				"text": {
+					"$ref": "#/definitions/str"
+				},
+				"url": {
+					"type": "string",
+					"pattern": "^https://"
+				}
+			}
+		}
+	},
+	"required": [
+		"lang",
+		"title",
+		"description",
+		"hook",
+		"sentNote",
+		"langLabel",
+		"sourceLabel",
+		"checker",
+		"example1",
+		"example2",
+		"inventory",
+		"angry",
+		"important",
+		"quotes",
+		"evidence",
+		"oneLiner",
+		"footer"
+	],
+	"properties": {
+		"lang": {
+			"$ref": "#/definitions/str"
+		},
+		"title": {
+			"$ref": "#/definitions/str"
+		},
+		"description": {
+			"$ref": "#/definitions/str"
+		},
+		"hook": {
+			"$ref": "#/definitions/str"
+		},
+		"langLabel": {
+			"$ref": "#/definitions/str"
+		},
+		"sourceLabel": {
+			"$ref": "#/definitions/str"
+		},
+		"checker": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"hint",
+				"empty",
+				"tags",
+				"items"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"hint": {
+					"$ref": "#/definitions/str"
+				},
+				"empty": {
+					"$ref": "#/definitions/str"
+				},
+				"tags": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": [
+						"rigged",
+						"noise",
+						"real"
+					],
+					"properties": {
+						"rigged": {
+							"$ref": "#/definitions/str"
+						},
+						"noise": {
+							"$ref": "#/definitions/str"
+						},
+						"real": {
+							"$ref": "#/definitions/str"
+						}
+					}
+				},
+				"items": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"q",
+							"tag",
+							"body"
+						],
+						"properties": {
+							"q": {
+								"$ref": "#/definitions/str"
+							},
+							"tag": {
+								"enum": [
+									"rigged",
+									"noise",
+									"real"
+								]
+							},
+							"body": {
+								"$ref": "#/definitions/str"
+							},
+							"cite": {
+								"$ref": "#/definitions/link"
+							}
+						}
+					}
+				}
+			}
+		},
+		"example1": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"dontLabel",
+				"doLabel",
+				"junior",
+				"you",
+				"question",
+				"dontAnswer",
+				"doAnswer",
+				"paragraphs",
+				"avoidHeading",
+				"avoidList",
+				"insteadHeading",
+				"insteadList",
+				"closing"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"dontLabel": {
+					"$ref": "#/definitions/str"
+				},
+				"doLabel": {
+					"$ref": "#/definitions/str"
+				},
+				"junior": {
+					"$ref": "#/definitions/person"
+				},
+				"you": {
+					"$ref": "#/definitions/person"
+				},
+				"question": {
+					"$ref": "#/definitions/str"
+				},
+				"dontAnswer": {
+					"$ref": "#/definitions/str"
+				},
+				"dontInner": {
+					"type": "string"
+				},
+				"doAnswer": {
+					"$ref": "#/definitions/str"
+				},
+				"paragraphs": {
+					"$ref": "#/definitions/strList"
+				},
+				"consequencesIntro": {
+					"type": "string"
+				},
+				"consequences": {
+					"$ref": "#/definitions/strList"
+				},
+				"avoidHeading": {
+					"$ref": "#/definitions/str"
+				},
+				"avoidList": {
+					"$ref": "#/definitions/strList"
+				},
+				"insteadHeading": {
+					"$ref": "#/definitions/str"
+				},
+				"insteadList": {
+					"$ref": "#/definitions/strList"
+				},
+				"closing": {
+					"$ref": "#/definitions/str"
+				}
+			}
+		},
+		"example2": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"dontLabel",
+				"doLabel",
+				"you",
+				"dontComment",
+				"doComment",
+				"paragraphs",
+				"avoidHeading",
+				"avoidList",
+				"insteadHeading",
+				"insteadList",
+				"closing"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"dontLabel": {
+					"$ref": "#/definitions/str"
+				},
+				"doLabel": {
+					"$ref": "#/definitions/str"
+				},
+				"you": {
+					"$ref": "#/definitions/person"
+				},
+				"dontComment": {
+					"$ref": "#/definitions/str"
+				},
+				"doComment": {
+					"$ref": "#/definitions/str"
+				},
+				"paragraphs": {
+					"$ref": "#/definitions/strList"
+				},
+				"avoidHeading": {
+					"$ref": "#/definitions/str"
+				},
+				"avoidList": {
+					"$ref": "#/definitions/strList"
+				},
+				"insteadHeading": {
+					"$ref": "#/definitions/str"
+				},
+				"insteadList": {
+					"$ref": "#/definitions/strList"
+				},
+				"closing": {
+					"$ref": "#/definitions/str"
+				}
+			}
+		},
+		"inventory": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"intro",
+				"items",
+				"messages"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"intro": {
+					"$ref": "#/definitions/str"
+				},
+				"items": {
+					"$ref": "#/definitions/strList"
+				},
+				"messages": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"min",
+							"text"
+						],
+						"properties": {
+							"min": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"text": {
+								"$ref": "#/definitions/str"
+							}
+						}
+					}
+				}
+			}
+		},
+		"important": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"items"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"items": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"lead",
+							"body"
+						],
+						"properties": {
+							"lead": {
+								"$ref": "#/definitions/str"
+							},
+							"body": {
+								"$ref": "#/definitions/str"
+							}
+						}
+					}
+				}
+			}
+		},
+		"evidence": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"intro",
+				"items"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"intro": {
+					"$ref": "#/definitions/str"
+				},
+				"items": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"claim",
+							"source",
+							"url"
+						],
+						"properties": {
+							"claim": {
+								"$ref": "#/definitions/str"
+							},
+							"source": {
+								"$ref": "#/definitions/str"
+							},
+							"url": {
+								"type": "string",
+								"pattern": "^https://"
+							}
+						}
+					}
+				}
+			}
+		},
+		"oneLiner": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"lines",
+				"next",
+				"copy",
+				"copied",
+				"copyFail"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"lines": {
+					"$ref": "#/definitions/strList"
+				},
+				"next": {
+					"$ref": "#/definitions/str"
+				},
+				"copy": {
+					"$ref": "#/definitions/str"
+				},
+				"copied": {
+					"$ref": "#/definitions/str"
+				},
+				"copyFail": {
+					"$ref": "#/definitions/str"
+				}
+			}
+		},
+		"footer": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"inspiredByHeading",
+				"alsoAvailable",
+				"sourcePrefix",
+				"sourceSuffix",
+				"disclaimer"
+			],
+			"properties": {
+				"inspiredByHeading": {
+					"$ref": "#/definitions/str"
+				},
+				"alsoAvailable": {
+					"$ref": "#/definitions/str"
+				},
+				"sourcePrefix": {
+					"$ref": "#/definitions/str"
+				},
+				"sourceSuffix": {
+					"type": "string"
+				},
+				"disclaimer": {
+					"$ref": "#/definitions/str"
+				}
+			}
+		},
+		"angry": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"items"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"items": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"lead",
+							"body"
+						],
+						"properties": {
+							"lead": {
+								"$ref": "#/definitions/str"
+							},
+							"body": {
+								"$ref": "#/definitions/str"
+							}
+						}
+					}
+				}
+			}
+		},
+		"quotes": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"heading",
+				"items"
+			],
+			"properties": {
+				"heading": {
+					"$ref": "#/definitions/str"
+				},
+				"items": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"text",
+							"who",
+							"url"
+						],
+						"properties": {
+							"text": {
+								"$ref": "#/definitions/str"
+							},
+							"translation": {
+								"type": "string"
+							},
+							"who": {
+								"$ref": "#/definitions/str"
+							},
+							"url": {
+								"type": "string",
+								"pattern": "^https://"
+							}
+						}
+					}
+				}
+			}
+		},
+		"sentNote": {
+			"$ref": "#/definitions/str"
+		}
+	}
+}

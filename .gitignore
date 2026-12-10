@@ -1,2 +1,6 @@
-.playwright-mcp/
 .DS_Store
+node_modules/
+_site/
+.playwright-mcp/
+.claude/settings.local.json
+.claude/

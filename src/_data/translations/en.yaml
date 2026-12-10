@@ -1,0 +1,390 @@
+lang: en
+title: No Junior Panic
+description: >-
+  You're not losing to a new grad. You're losing to a rigged comparison. A blunt, sourced page for
+  mid-career engineers who feel outpaced by sharp juniors.
+hook: >-
+  Your junior is brilliant. So what? You're not losing to a new grad. You're losing to a rigged comparison. Get mad at the right thing,
+  then get back to work.
+sentNote: >-
+  If someone sent you this: it's not an accusation. Whoever sent it has felt this too. So did the
+  person who wrote it.
+langLabel: Language
+sourceLabel: "Source:"
+
+checker:
+  heading: What's eating you?
+  hint: >-
+    Pick as many as apply. Every verdict comes with a source, because a pep talk without data is
+    just vibes.
+  empty: Pick one. The verdicts show up here.
+  tags:
+    rigged: Rigged comparison
+    noise: Noise. Drop it.
+    real: Real. Act on it.
+  items:
+    - q: A new grad, a few months in, is sharper than me
+      tag: rigged
+      body: >-
+        Of course they are. They got through a filter you never had to pass this year. For 2026
+        grads in Japan, employers with 5,000+ staff had 0.34 openings per applicant: about three
+        people per seat. At the 15 biggest tech companies, new grads are down to 7% of hires. You're
+        comparing your whole unfiltered self to the survivors of that filter, on their best day.
+        That isn't a fair fight. It's a selection effect.
+      cite:
+        text: Recruit Works Institute, new-grad job-opening ratio (2025)
+        url: https://www.works-i.com/surveys/item/250424_recruitment_saiyo_ratio.pdf
+    - q: They pick up new stuff ridiculously fast
+      tag: rigged
+      body: >-
+        Processing speed peaks around 18. Vocabulary keeps climbing into your 60s. In a study of
+        48,537 people there was no single age when everything peaks at once. You're racing them on
+        the one track that favors them and ignoring the tracks that favor you.
+      cite:
+        text: Hartshorne & Germine, Psychological Science (2015)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/
+    - q: They use AI way better than I do
+      tag: real
+      body: >-
+        True, and it's the cheapest gap you will ever close. In Japan, 48.9% of IT workers in their
+        20s use AI agents at work, against 29.7% in their 30s. That's habit, not talent. AI also
+        helps beginners most: in one study, support agents two months in with AI did as well as
+        agents six-plus months in without it. It's a ramp, not a crown. Get on it this week.
+      cite:
+        text: Levtech, IT Talent White Paper 2026 (Japanese)
+        url: https://levtech.jp/files/doc/levtech_research_2026.pdf
+    - q: They ship more PRs than I do
+      tag: noise
+      body: >-
+        In field experiments with 4,867 developers, an AI coding assistant raised completed PRs by
+        about 26%, and the gains showed up for newer and junior developers, not for long-tenured
+        ones. More PRs is simply what the tool does. Whether those PRs are right is still somebody's
+        job. Guess whose.
+      cite:
+        text: Cui, Demirer et al., The Effects of Generative AI on High-Skilled Work
+        url: https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf
+    - q: Nobody comes to me with questions anymore
+      tag: real
+      body: >-
+        They're asking the AI. Fine. In Anthropic's 2026 trial, people learning a new library with AI
+        scored 50% on a comprehension quiz, against 67% for people who coded by hand. The biggest gap
+        was debugging. That gap is your job now: when something breaks, sit with them. Don't wait to
+        be asked.
+      cite:
+        text: Anthropic, AI assistance and coding skills (2026)
+        url: https://www.anthropic.com/research/AI-assistance-coding-skills
+    - q: My code reviews feel worthless next to their code
+      tag: noise
+      body: >-
+        Across 1.5 million review comments at Microsoft, reviewers who had reviewed a file before
+        were almost twice as useful (65–71% useful comments) as first-timers (32–37%). Note what
+        mattered: knowing the code, not years on the badge. You know the code. Use it.
+      cite:
+        text: Bosu, Greiler & Bird, Characteristics of Useful Code Reviews (2015)
+        url: https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/bosu2015useful.pdf
+    - q: Everyone else seems fine. It's just me.
+      tag: rigged
+      body: >-
+        People consistently underestimate how much others are struggling, partly because everyone
+        hides it. You're comparing your insides to their outsides, and their outsides are curated.
+      cite:
+        text: Jordan et al., Misery Has More Company Than People Think (2011)
+        url: https://journals.sagepub.com/doi/abs/10.1177/0146167210390822
+    - q: I feel like a fraud who got lucky
+      tag: noise
+      body: >-
+        A review of 62 studies and 14,161 people found impostor feelings from students to
+        late-career professionals, at rates from 9% to 82% depending on how it was measured. It's a
+        feeling, not a performance review.
+      cite:
+        text: Bravata et al., Journal of General Internal Medicine (2020)
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7174434/
+    - q: A junior got the role I wanted
+      tag: real
+      body: >-
+        That one stings, and it's real. Two honest questions. Would it sting as much if they were
+        older? One engineer who went through exactly this wrote that the answer showed them they had
+        been ranking people by age. And: what did they show that you didn't? Ask your manager for the
+        actual gap, then close it or pick a different hill.
+      cite:
+        text: A first-hand account (in Japanese)
+        url: https://note.com/boma_san/n/n2635e3fd1e68
+    - q: AI made my experience worthless
+      tag: real
+      body: >-
+        Some of it, yes. Kent Beck in 2023: "The value of 90% of my skills just dropped to $0. The
+        leverage for the remaining 10% went up 1000x." His 10% is the boring-sounding stuff: having a
+        vision, setting milestones, keeping a design under control. The work didn't disappear. It
+        moved up a level. Move with it.
+      cite:
+        text: Kent Beck, Substack note (2023)
+        url: https://substack.com/profile/24333739-kent-beck/note/c-14900163
+
+example1:
+  heading: Don't bluff about AI. Trade.
+  dontLabel: ✕ Don't
+  doLabel: ✓ Do
+  junior:
+    initial: J
+    name: Junior
+    meta: 4 months in
+  you:
+    initial: Y
+    name: You
+    meta: 5 years in
+  question: Are you using AI for dev? Something that used to take me a week took two days.
+  dontAnswer: Yeah yeah, I use ChatGPT sometimes.
+  dontInner: (Has never run an agent. Changes the subject.)
+  doAnswer: >-
+    Not as much as you, clearly. Show me your setup tomorrow? In exchange, ping me before you merge
+    anything that touches billing. I'll show you the three places it breaks.
+  paragraphs:
+    - >-
+      This isn't made up. It's close to a story a seventh-year engineer told a Japanese tech writer:
+      a junior asked exactly this, and the senior's honest reaction was "I'm panicking." Bluffing
+      buys you about a week.
+    - >-
+      AI helps the least experienced most, so of course they got there first. And the useful kind of
+      envy, the kind that makes people work harder, only kicks in when they believe they can catch
+      up. You can. It's a tool, not a talent.
+  consequencesIntro: "Bluffing gets you:"
+  consequences:
+    - found out, usually fast.
+    - a junior who stops bringing you things.
+    - the one gap you could close in a weekend, still open.
+  avoidHeading: "Stop doing this:"
+  avoidList:
+    - Pretending you know the tool they're excited about.
+    - Writing off their speed as "just AI."
+    - Cramming at night so you can act like you always knew.
+  insteadHeading: "Do this:"
+  insteadList:
+    - Say "I don't know it. Show me."
+    - Trade their tools for your context.
+    - Run an agent on a real ticket this week. Not a tutorial.
+  closing: Not a contest. A trade.
+
+example2:
+  heading: Their PR is clean. Review it anyway.
+  dontLabel: ✕ Don't
+  doLabel: ✓ Do
+  you:
+    initial: Y
+    name: You
+  dontComment: LGTM 👍 looks great!
+  doComment: >-
+    Clean code. But user carries permissions, and leavers have to lose access immediately. A 1-hour
+    TTL keeps them in for up to an hour. Can you evict the entry when permissions change?
+  paragraphs:
+    - >-
+      AI gets you to 70% fast. Addy Osmani: "The remaining 30% is where experienced engineers earn
+      their keep." The 30% is the requirement nobody wrote down, the ops habit, last year's incident.
+    - >-
+      And remember the Microsoft review data: what made a reviewer useful was having seen the file
+      before. Not seniority. Context. A four-month hire can't have that yet, however sharp.
+  avoidHeading: "Stop doing this:"
+  avoidList:
+    - Rubber-stamping because the code looks smarter than yours.
+    - Nitpicking names to feel senior.
+  insteadHeading: "Do this:"
+  insteadList:
+    - Go after requirements, operations and failure modes.
+    - Write the history down so the next reviewer has it too.
+  closing: Your review still matters. Make it count.
+
+angry:
+  heading: Get mad at the right thing
+  items:
+    - lead: The rigged scoreboard.
+      body: >-
+        Your whole messy job against a hand-picked new grad's sharpest moment. You'd never accept
+        that benchmark at work. Stop accepting it in your head.
+    - lead: The panic sellers.
+      body: >-
+        "Master AI in one day." "Years don't matter anymore." Courses and threads that make money off
+        exactly this feeling. Close the tab.
+    - lead: Years-as-rank thinking.
+      body: >-
+        "I'm five years in, so I should be ahead." That's the actual bug. Rank by what you can do,
+        and the junior stops being a threat and starts being a teammate.
+    - lead: Not the junior.
+      body: >-
+        They did nothing wrong. They're good, and teams with good juniors win. Be mad at the
+        scoreboard, not the player.
+
+inventory:
+  heading: Five years of receipts
+  intro: Check what you've actually done. Don't inflate it. Don't be modest either.
+  items:
+    - I've been first on the scene for a production incident.
+    - I can explain why a weird spec is the way it is, with the history.
+    - I know at least three people in other teams who'll unblock me fast.
+    - I've stopped a project by saying "we're not doing that."
+    - I can explain why estimates go wrong.
+    - I've deleted my own code on purpose.
+    - I've onboarded a new hire or a junior.
+    - I've landed a project that was about to go up in flames.
+    - I've negotiated a contested spec with another team into something shippable.
+    - I look at my code from three years ago and wince.
+  messages:
+    - min: 0
+      text: Zero? Either you're not five years in, or you're being far too modest. Look again.
+    - min: 1
+      text: That's already more than a new grad has. Not zero.
+    - min: 4
+      text: You have plenty. You just never wrote it down.
+    - min: 7
+      text: You're strong. Stop worrying and start handing this to your juniors.
+    - min: 10
+      text: All ten. You're not your junior's competition. You're their unfair advantage.
+
+important:
+  heading: But this part is on you
+  items:
+    - lead: Stop learning and you really will get passed.
+      body: Feeling uneasy means you're still moving. Learn from your juniors, no ceremony.
+    - lead: Experience you never wrote down doesn't exist at review time.
+      body: Take the receipts above to your next 1:1 and say them out loud.
+    - lead: Use the AI. Seriously.
+      body: >-
+        If the gap is that they use the tools and you don't, that's a weekend, not a destiny. Your
+        edge is AI plus context.
+    - lead: Say "I don't know."
+      body: >-
+        Teams learn when people can ask questions and admit mistakes without being punished for it.
+        You set that tone more than they do.
+    - lead: Weeks of not sleeping is not a motivation problem.
+      body: >-
+        If low mood or not enjoying things has lasted two weeks or more, or it's getting in the way
+        of work, talk to a doctor or someone you trust. If it's bad, don't wait the two weeks.
+
+quotes:
+  heading: People who said it better
+  items:
+    - text: >-
+        The value of 90% of my skills just dropped to $0. The leverage for the remaining 10% went up
+        1000x. I need to recalibrate.
+      who: Kent Beck, 2023
+      url: https://substack.com/profile/24333739-kent-beck/note/c-14900163
+    - text: Writing code is the easiest part of software engineering, and it's getting easier by the day.
+      who: Charity Majors, 2024
+      url: https://charity.wtf/2024/06/10/generative-ai-is-not-going-to-build-your-engineering-team-for-you/
+    - text: >-
+        If you ask, nearly everybody will wholeheartedly agree that hiring junior engineers is a good
+        thing…and someone else should do it.
+      who: Charity Majors, 2024
+      url: https://charity.wtf/2024/06/10/generative-ai-is-not-going-to-build-your-engineering-team-for-you/
+    - text: The remaining 30% is where experienced engineers earn their keep.
+      who: Addy Osmani, The 70% problem
+      url: https://addyosmani.com/agentic-engineering/the-70-percent-problem/
+    - text: Senior engineers don't know everything.
+      who: John Allspaw, 2012
+      url: https://www.kitchensoap.com/2012/10/25/on-being-a-senior-engineer/
+    - text: >-
+        You don't wake up one day and you are "senior" just because your title reflects that upon a
+        promotion.
+      who: John Allspaw, 2012
+      url: https://www.kitchensoap.com/2012/10/25/on-being-a-senior-engineer/
+    - text: LLMs are no replacement for human intuition and experience.
+      who: Simon Willison, 2025
+      url: https://simonwillison.net/2025/Mar/11/using-llms-for-code/
+    - text: >-
+        If you're really not sure what to do after reading this far, go ask a junior developer for
+        help.
+      who: Steve Yegge, 2025
+      url: https://sourcegraph.com/blog/revenge-of-the-junior-developer
+
+evidence:
+  heading: Receipts
+  intro: >-
+    Every number on this page and where it came from. Where a study has a catch, the catch is
+    written next to it.
+  items:
+    - claim: >-
+        Japan, 2026 grads: employers with 5,000+ staff had 0.34 openings per applicant (1.66
+        overall).
+      source: Recruit Works Institute (2025)
+      url: https://www.works-i.com/surveys/item/250424_recruitment_saiyo_ratio.pdf
+    - claim: >-
+        New grads were 7% of hires at the 15 biggest tech companies; new-grad hiring was down 25%
+        from 2023 and over 50% from 2019. Covers all roles, from the firm's own data.
+      source: SignalFire, State of Tech Talent 2025
+      url: https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025
+    - claim: >-
+        Ages 22–25 in AI-exposed jobs: employment 19% below where it would have been. No such gap
+        for older workers. The authors call this descriptive, not causal.
+      source: Brynjolfsson, Chandar & Chen, Canaries in the Coal Mine? (Aug 2026)
+      url: https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+    - claim: >-
+        AI assistance raised support agents' output 15% on average and 30% for the least
+        experienced. Agents two months in with AI matched agents six-plus months in without.
+      source: Brynjolfsson, Li & Raymond, Generative AI at Work (QJE 2025)
+      url: https://economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf
+    - claim: >-
+        Coding assistant: about +26% completed PRs across 4,867 developers in three companies;
+        gains for newer and junior developers, not for long-tenured ones.
+      source: Cui, Demirer et al.
+      url: https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf
+    - claim: >-
+        People learning with AI scored 50% vs 67% on a comprehension quiz; the largest gap was
+        debugging. 52 mostly junior engineers.
+      source: Shen & Tamkin, Anthropic (2026)
+      url: https://www.anthropic.com/research/AI-assistance-coding-skills
+    - claim: >-
+        Reviewers who had reviewed a file before: 65–71% useful comments vs 32–37% for first-timers.
+        The tenure effect levels off after the first year.
+      source: Bosu, Greiler & Bird, MSR 2015
+      url: https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/bosu2015useful.pdf
+    - claim: "Japan: AI agent use at work is 48.9% in people's 20s vs 29.7% in their 30s (n=3,000)."
+      source: Levtech, IT Talent White Paper 2026 (Japanese)
+      url: https://levtech.jp/files/doc/levtech_research_2026.pdf
+    - claim: >-
+        Japan: over 70% of engineering recruiters say the programming bar for new grads rose in the
+        past three years.
+      source: Levtech, IT Talent White Paper 2026 (Japanese)
+      url: https://levtech.jp/files/doc/levtech_research_2026.pdf
+    - claim: No single age when all cognitive abilities peak (n = 48,537).
+      source: Hartshorne & Germine (2015)
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/
+    - claim: >-
+        People underestimate how much negative emotion others feel. Student samples, so treat as
+        directional.
+      source: Jordan et al. (2011)
+      url: https://journals.sagepub.com/doi/abs/10.1177/0146167210390822
+    - claim: "Impostor feelings: 62 studies, 14,161 people, rates from 9% to 82% depending on the scale."
+      source: Bravata et al. (2020)
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7174434/
+    - claim: >-
+        Benign envy improved performance, but only when people believed they themselves could
+        improve.
+      source: van de Ven, Zeelenberg & Pieters (2011)
+      url: https://www.nielsvandeven.nl/publications/23386-why-envy-outperforms-admiration
+    - claim: Psychological safety predicted team learning behavior across 51 teams.
+      source: Edmondson (1999)
+      url: https://journals.sagepub.com/doi/10.2307/2666999
+
+oneLiner:
+  heading: "One line, for when you need it:"
+  lines:
+    - Your junior is brilliant. That's a team win, not a personal loss.
+    - Compare yourself to you five years ago. Not to a hand-picked new grad on their best day.
+    - '"I don''t know, show me" is a senior move.'
+    - They have speed. You have context. Ship both.
+    - Seniors who get passed are usually good seniors. Seniors who block are the worst kind.
+    - Be mad at the scoreboard, not the player.
+    - AI levels knowledge. Judgment is still on you.
+    - Experience you never wrote down doesn't exist. Write it today.
+    - It's a ramp, not a crown. Get on it.
+    - Not a contest. A trade.
+  next: Another one
+  copy: Copy it for a friend who needs it
+  copied: Copied!
+  copyFail: Couldn't copy. Select the line above.
+
+footer:
+  inspiredByHeading: "Shamelessly modeled on:"
+  alsoAvailable: "Also available in:"
+  sourcePrefix: "Source on "
+  sourceSuffix: .
+  disclaimer: >-
+    (Yes, this is a pep talk I wrote for myself, partly with AI. The junior really is that good.)
