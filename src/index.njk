@@ -39,7 +39,7 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 		<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
 		<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-		<link rel="stylesheet" href="/styles.css">
+		<link rel="stylesheet" href="/styles.css?v={{ 'styles.css' | v }}">
 	</head>
 	<body>
 		<!-- {{ t.juniorView.sourceHint }} -->
@@ -50,7 +50,7 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 				{%- endfor %}
 			</nav>
 			<div class="brand">
-				<img src="/img/logo.png" alt="{{ t.logoAlt }}" width="512" height="512">
+				<img src="/img/logo.png" alt="{{ t.logoAlt }}" width="44" height="44">
 				<h1>{{ t.title }}</h1>
 			</div>
 			<p class="hook">{{ t.hook }}</p>
@@ -66,12 +66,12 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 						<div class="mock {{ side }}">
 							<span class="mock-label">{{ e.dontLabel if side == "dont" else e.doLabel }}</span>
 							<div class="slack">
-								<div class="slack-head"><img src="/img/{{ e.people.junior.avatar }}.png" alt="" width="256" height="256"><b>{{ e.people.junior.name }}</b><span class="presence" aria-hidden="true"></span></div>
+								<div class="slack-head"><img src="/img/{{ e.people.junior.avatar }}.png" alt="" width="20" height="20"><b>{{ e.people.junior.name }}</b><span class="presence" aria-hidden="true"></span></div>
 								<div class="slack-body">
 									{%- for m in e[side] %}
 									{%- set p = e.people[m.who] %}
 									<div class="msg">
-										<img class="avatar" src="/img/{{ p.avatar }}.png" alt="" width="256" height="256">
+										<img class="avatar" src="/img/{{ p.avatar }}.png" alt="" width="34" height="34">
 										<div>
 											<div class="who">{{ p.name }}{% if p.meta %} <i>{{ p.meta }}</i>{% endif %} <time>{{ m.time }}</time></div>
 											<div class="bubble">{{ m.text }}</div>
@@ -155,6 +155,6 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 				<p><small>{{ t.footer.disclaimer }}</small></p>
 			</footer>
 		</main>
-		<script src="/script.js"></script>
+		<script src="/script.js?v={{ 'script.js' | v }}"></script>
 	</body>
 </html>
