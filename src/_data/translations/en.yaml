@@ -57,8 +57,8 @@ checker:
       tag: noise
       body: >-
         In field experiments with 4,867 developers, an AI coding assistant raised completed PRs by
-        about 26%, and the gains showed up for newer and junior developers, not for long-tenured
-        ones. More PRs is simply what the tool does. Whether those PRs are right is still somebody's
+        about 26%. The gains were largest for newer and junior developers; long-tenured ones gained
+        less, and not significantly. More PRs is simply what the tool does. Whether those PRs are right is still somebody's
         job. Guess whose.
       cite:
         text: Cui, Demirer et al., The Effects of Generative AI on High-Skilled Work
@@ -85,11 +85,11 @@ checker:
     - q: Everyone else seems fine. It's just me.
       tag: rigged
       body: >-
-        People consistently underestimate how much others are struggling, partly because everyone
+        People consistently underestimate how often others are struggling, partly because everyone
         hides it. You're comparing your insides to their outsides, and their outsides are curated.
       cite:
         text: Jordan et al., Misery Has More Company Than People Think (2011)
-        url: https://journals.sagepub.com/doi/abs/10.1177/0146167210390822
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214/
     - q: I feel like a fraud who got lucky
       tag: noise
       body: >-
@@ -140,9 +140,7 @@ example1:
     anything that touches billing. I'll show you the three places it breaks.
   paragraphs:
     - >-
-      This isn't made up. It's close to a story a seventh-year engineer told a Japanese tech writer:
-      a junior asked exactly this, and the senior's honest reaction was "I'm panicking." Bluffing
-      buys you about a week.
+      Bluffing buys you about a week. "I don't know, show me" costs nothing and gets you the setup.
     - >-
       AI helps the least experienced most, so of course they got there first. And the useful kind of
       envy, the kind that makes people work harder, only kicks in when they believe they can catch
@@ -268,12 +266,12 @@ quotes:
       url: https://substack.com/profile/24333739-kent-beck/note/c-14900163
     - text: Writing code is the easiest part of software engineering, and it's getting easier by the day.
       who: Charity Majors, 2024
-      url: https://charity.wtf/2024/06/10/generative-ai-is-not-going-to-build-your-engineering-team-for-you/
+      url: https://charity.wtf/p/generative-ai-is-not-going-to-build-your-engineering-team-for-you
     - text: >-
         If you ask, nearly everybody will wholeheartedly agree that hiring junior engineers is a good
         thing…and someone else should do it.
       who: Charity Majors, 2024
-      url: https://charity.wtf/2024/06/10/generative-ai-is-not-going-to-build-your-engineering-team-for-you/
+      url: https://charity.wtf/p/generative-ai-is-not-going-to-build-your-engineering-team-for-you
     - text: The remaining 30% is where experienced engineers earn their keep.
       who: Addy Osmani, The 70% problem
       url: https://addyosmani.com/agentic-engineering/the-70-percent-problem/
@@ -322,7 +320,8 @@ evidence:
       url: https://economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf
     - claim: >-
         Coding assistant: about +26% completed PRs across 4,867 developers in three companies;
-        gains for newer and junior developers, not for long-tenured ones.
+        gains largest for newer and junior developers; long-tenured ones gained less, not significantly
+        (Microsoft subset).
       source: Cui, Demirer et al.
       url: https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf
     - claim: >-
@@ -347,10 +346,10 @@ evidence:
       source: Hartshorne & Germine (2015)
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/
     - claim: >-
-        People underestimate how much negative emotion others feel. Student samples, so treat as
-        directional.
+        People underestimate how often others feel bad (prevalence, not intensity). Student samples,
+        so treat as directional.
       source: Jordan et al. (2011)
-      url: https://journals.sagepub.com/doi/abs/10.1177/0146167210390822
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214/
     - claim: "Impostor feelings: 62 studies, 14,161 people, rates from 9% to 82% depending on the scale."
       source: Bravata et al. (2020)
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7174434/
@@ -359,9 +358,9 @@ evidence:
         improve.
       source: van de Ven, Zeelenberg & Pieters (2011)
       url: https://www.nielsvandeven.nl/publications/23386-why-envy-outperforms-admiration
-    - claim: Psychological safety predicted team learning behavior across 51 teams.
+    - claim: Psychological safety was associated with team learning behavior across 51 teams.
       source: Edmondson (1999)
-      url: https://journals.sagepub.com/doi/10.2307/2666999
+      url: https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Performance/Edmondson%20Psychological%20safety.pdf
 
 oneLiner:
   heading: "One line, for when you need it:"

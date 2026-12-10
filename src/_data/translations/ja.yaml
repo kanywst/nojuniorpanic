@@ -61,10 +61,10 @@ checker:
     - q: 周りはみんな平気そう。しんどいのは自分だけ
       tag: rigged
       body: >-
-        人は、他人がどれだけしんどいかを一貫して低く見積もる。理由のひとつは、みんな隠してるから。おまえは自分の内側と他人の外側を比べてる。外側は、編集済みだ。
+        人は、他人がしんどい思いをしている頻度を一貫して低く見積もる。理由のひとつは、みんな隠してるから。おまえは自分の内側と他人の外側を比べてる。外側は、編集済みだ。
       cite:
         text: Jordan ほか「Misery Has More Company Than People Think」(2011)
-        url: https://journals.sagepub.com/doi/abs/10.1177/0146167210390822
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214/
     - q: 自分はたまたまここにいるだけの偽物だ
       tag: noise
       body: >-
@@ -75,7 +75,7 @@ checker:
     - q: 狙ってた役割を後輩に取られた
       tag: real
       body: >-
-        これは刺さる。そしてガチだ。正直な質問を2つ。相手が年上でも同じくらい悔しかったか？ まさにこれを経験したエンジニアは、その答えで「自分が見てたのは年齢だった」と気づいたと書いてる。もうひとつ。向こうが見せて、おまえが見せてなかったものは何だ？ マネージャーに差を具体的に聞け。で、埋めるか、別の山を選べ。
+        これは刺さる。そしてガチだ。正直な質問を2つ。相手が年上でも同じくらい悔しかったか？ まさにこれを経験したエンジニアは、その問いで、自分が年齢で人を見ていたことに気づいた、と書いてる。もうひとつ。向こうが見せて、おまえが見せてなかったものは何だ？ マネージャーに差を具体的に聞け。で、埋めるか、別の山を選べ。
       cite:
         text: 実際に経験したエンジニアの記事（note）
         url: https://note.com/boma_san/n/n2635e3fd1e68
@@ -106,7 +106,7 @@ example1:
     おまえほどは使えてないな。明日セットアップ見せてくれない？ 代わりに、課金まわりを触るPRはマージ前に声かけて。壊れやすい3か所を教える
   paragraphs:
     - >-
-      作り話じゃない。7年目のエンジニアが、まさにこれを後輩に聞かれて、講師に「正直、焦ってます」と打ち明けた話がある。見栄で稼げるのは、せいぜい1週間だ。
+      見栄で稼げるのは、せいぜい1週間だ。「知らない、見せて」はタダで言えて、セットアップまで手に入る。
     - >-
       AIは経験の浅い人ほど効く。だから向こうが先に着いたのは当たり前。それに、いい方向の嫉妬（自分も頑張ろうと思えるやつ）が効くのは、「自分も追いつける」と思えるときだけだ。追いつける。才能じゃなくて、道具だから。
   consequencesIntro: "見栄を張ると:"
@@ -222,13 +222,13 @@ quotes:
     - text: Writing code is the easiest part of software engineering, and it's getting easier by the day.
       translation: コードを書くのは、ソフトウェアエンジニアリングでいちばん簡単な部分だ。しかも日に日に簡単になってる。
       who: Charity Majors, 2024
-      url: https://charity.wtf/2024/06/10/generative-ai-is-not-going-to-build-your-engineering-team-for-you/
+      url: https://charity.wtf/p/generative-ai-is-not-going-to-build-your-engineering-team-for-you
     - text: >-
         If you ask, nearly everybody will wholeheartedly agree that hiring junior engineers is a good
         thing…and someone else should do it.
       translation: 聞けば、ほぼ全員が「ジュニアを採るのはいいことだ」と心から同意する。…で、それは誰か他の人がやるべきだ、と。
       who: Charity Majors, 2024
-      url: https://charity.wtf/2024/06/10/generative-ai-is-not-going-to-build-your-engineering-team-for-you/
+      url: https://charity.wtf/p/generative-ai-is-not-going-to-build-your-engineering-team-for-you
     - text: The remaining 30% is where experienced engineers earn their keep.
       translation: 残りの30%こそ、経験のあるエンジニアが給料を稼ぐ場所だ。
       who: Addy Osmani, The 70% problem
@@ -293,18 +293,18 @@ evidence:
     - claim: 全部の認知能力が同時にピークになる年齢はない（4万8537人）。
       source: Hartshorne & Germine（2015）
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/
-    - claim: 人は他人のネガティブな感情を少なく見積もる。学生サンプルなので、傾向として読むこと。
+    - claim: 人は、他人がネガティブな感情を抱く頻度を低く見積もる（強さではなく頻度）。学生サンプルなので、傾向として読むこと。
       source: Jordan ほか（2011）
-      url: https://journals.sagepub.com/doi/abs/10.1177/0146167210390822
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214/
     - claim: インポスター感覚は62本の研究・1万4161人で、測り方しだいで9〜82%。
       source: Bravata ほか（2020）
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7174434/
     - claim: いい方向の嫉妬は成績を上げた。ただし「自分も伸びられる」と思えたときだけ。
       source: van de Ven, Zeelenberg & Pieters（2011）
       url: https://www.nielsvandeven.nl/publications/23386-why-envy-outperforms-admiration
-    - claim: 51チームで、心理的安全性がチームの学習行動を予測した。
+    - claim: 51チームで、心理的安全性はチームの学習行動と関連していた。
       source: Edmondson（1999）
-      url: https://journals.sagepub.com/doi/10.2307/2666999
+      url: https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Performance/Edmondson%20Psychological%20safety.pdf
 
 oneLiner:
   heading: "びしっと一言:"
