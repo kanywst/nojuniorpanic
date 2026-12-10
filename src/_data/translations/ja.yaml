@@ -4,6 +4,8 @@ description: 後輩のほうができることがある。それは普通のこ�
 hook: 後輩のほうができることがある。それは普通のこと。大事なのは、そのあと自分が何をするか。
 sentNote: このページを誰かに送られたなら、責められてるわけじゃない。送った人も同じことで焦ったことがある。書いた自分もそう。
 langLabel: 言語
+logoAlt: 焦った顔に禁止マーク
+ogImageAlt: 後輩が優秀。で？ 焦った顔に禁止マーク。後輩のほうができることがある。それは普通のこと。
 
 example:
   heading: 張り合わずに、お礼を言って、聞く
@@ -12,22 +14,34 @@ example:
   doLabel: ✓ こうする
   people:
     you:
-      initial: 自
-      name: 自分
+      avatar: dan
+      name: 田中
+      meta: （あなた）
     junior:
-      initial: 後
-      name: 後輩
+      avatar: mia
+      name: 佐藤
+      meta: （後輩）
+  composer: 佐藤 へのメッセージ
   dont:
     - who: you
+      time: "15:42"
       text: さっきのあれ、ちょうど言おうと思ってたんだけどね
       inner: （言おうと思ってなかった）
     - who: junior
+      time: "15:44"
       text: あ、すみません…
   do:
     - who: you
+      time: "15:42"
       text: さっきは助かった、ありがとう。あそこ、なんで知ってたの？
     - who: junior
+      time: "15:43"
       text: いえ、たまたま調べてただけです
+      reactions:
+        - emoji: "🙏"
+          label: 田中 が 🙏 でリアクション
+        - emoji: ":no_junior_panic:"
+          label: 田中 が no_junior_panic でリアクション
 
 reasonsIntro: "知っておくといいこと:"
 reasons:
@@ -57,6 +71,8 @@ share:
   prompt: 後輩のことで焦ってる人に送ってみて。自分あてでもいい。
   copyLabel: リンクをコピー
   copiedLabel: コピーした
+  secondary: "Slackで言うなら、絵文字もどうぞ:"
+  emojiDownloadTitle: ダウンロード
 
 juniorView:
   sourceHint: "psst. ページのどこかで junior とタイプするか、URL に #junior を付けてみて。"

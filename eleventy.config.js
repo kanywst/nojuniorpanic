@@ -10,7 +10,7 @@ export default function (eleventyConfig) {
 
 	eleventyConfig.addPassthroughCopy("src/styles.css");
 	eleventyConfig.addPassthroughCopy("src/script.js");
-	eleventyConfig.addPassthroughCopy("src/favicon.svg");
+	eleventyConfig.addPassthroughCopy("src/img");
 }
 
 export const config = {

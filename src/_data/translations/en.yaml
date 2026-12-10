@@ -6,6 +6,8 @@ sentNote: >-
   If someone sent you this, it's not an accusation. Whoever sent it has felt this too. So did the
   person who wrote it.
 langLabel: Language
+logoAlt: A no-entry sign over a panicking face
+ogImageAlt: "No Junior Panic: a no-entry sign over a panicking face. Someone junior is better at something. That's normal."
 
 example:
   heading: Don't keep score. Say thanks, then ask.
@@ -14,22 +16,34 @@ example:
   doLabel: ✓ Do
   people:
     you:
-      initial: Y
-      name: You
+      avatar: dan
+      name: Dan
+      meta: (you)
     junior:
-      initial: J
-      name: Junior
+      avatar: mia
+      name: Mia
+      meta: (your junior)
+  composer: Message Mia
   dont:
     - who: you
+      time: 3:42 PM
       text: Btw, I was about to say that.
       inner: (You weren't.)
     - who: junior
+      time: 3:44 PM
       text: Ah, sorry.
   do:
     - who: you
+      time: 3:42 PM
       text: Thanks for jumping in back there. How did you know that?
     - who: junior
+      time: 3:43 PM
       text: No worries, I'd just happened to look into it.
+      reactions:
+        - emoji: "🙏"
+          label: "Dan reacted with folded hands"
+        - emoji: ":no_junior_panic:"
+          label: "Dan reacted with no_junior_panic"
 
 reasonsIntro: "Worth knowing:"
 reasons:
@@ -67,6 +81,8 @@ share:
   prompt: Know someone anxious about a junior? Send it their way. It's fine if it's you.
   copyLabel: Copy link
   copiedLabel: Copied!
+  secondary: "Or say it in Slack. Grab an emoji:"
+  emojiDownloadTitle: Download
 
 juniorView:
   sourceHint: "psst. Type junior anywhere on the page, or add #junior to the URL."

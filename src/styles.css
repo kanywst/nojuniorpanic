@@ -415,6 +415,7 @@ html:lang(ja) h1, html:lang(ja) h2, html:lang(ja) .hook { word-break: auto-phras
 .langs [aria-current] { font-weight: 700; }
 
 .brand img { height: 2.6rem; width: 2.6rem; }
+.avatar { object-fit: cover; }
 h1 { font-size: clamp(1.9rem, 7.5vw, 2.7rem); line-height: 1.1; text-wrap: balance; }
 .hook { margin-bottom: 0.8rem; text-wrap: pretty; }
 .sent-note { font-size: 0.85rem; margin: 0 0 1rem; padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--border); }
@@ -422,10 +423,6 @@ h1 { font-size: clamp(1.9rem, 7.5vw, 2.7rem); line-height: 1.1; text-wrap: balan
 
 .mock-pair, .list-pair { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 560px) { .mock-pair, .list-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.avatar { display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; color: #fff; }
-.a-junior { background: #2f7a62; }
-.a-you { background: #6b6f80; }
-.a-other { background: #9a7b4f; }
 .who i { font-style: normal; font-weight: 400; color: var(--muted); }
 .inner { font-size: 0.78rem; font-style: italic; margin-top: 0.25rem; }
 
@@ -445,3 +442,20 @@ h1 { font-size: clamp(1.9rem, 7.5vw, 2.7rem); line-height: 1.1; text-wrap: balan
 .example h2, .sub-heading { line-height: 1.4; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 #h-junior:focus { outline: none; }
+
+/* Slack-ish chat mock */
+.mock { display: flex; flex-direction: column; }
+.slack { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); }
+.slack-head { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+.slack-head img { width: 20px; height: 20px; border-radius: 5px; }
+.presence { width: 8px; height: 8px; border-radius: 50%; background: #2bac76; }
+.slack-body { flex: 1; padding: 0.6rem 0.7rem 0.2rem; }
+.mock .msg { gap: 0.55rem; margin-bottom: 0.7rem; }
+.mock .avatar { width: 34px; height: 34px; border-radius: 7px; }
+.mock .who { font-weight: 800; font-size: 0.82rem; margin-bottom: 0.05rem; }
+.mock .who time { font-weight: 400; font-size: 0.7rem; color: var(--muted); margin-inline-start: 0.2rem; }
+.mock .bubble { background: none; padding: 0; border-radius: 0; font-size: 0.86rem; }
+.reactions { display: flex; gap: 0.3rem; margin-top: 0.3rem; }
+.reaction { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.05rem 0.45rem; border: 1px solid #1d9bd1; background: color-mix(in srgb, #1d9bd1 12%, transparent); border-radius: 999px; font-size: 0.75rem; line-height: 1.5; color: var(--fg); }
+.reaction img { width: 16px; height: 16px; }
+.slack-composer { margin: 0 0.7rem 0.7rem; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 7px; font-size: 0.78rem; color: var(--muted); }

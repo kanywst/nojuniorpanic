@@ -27,8 +27,18 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 		<meta property="og:site_name" content="{{ site.name }}">
 		<meta property="og:title" content="{{ t.title }}">
 		<meta property="og:description" content="{{ t.description }}">
-		<meta name="twitter:card" content="summary">
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+		{%- set card = site.url + ("img/social-card-ja.png" if code == "ja" else "img/social-card.png") %}
+		<meta property="og:image" content="{{ card }}">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="{{ t.ogImageAlt }}">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="{{ t.title }}">
+		<meta name="twitter:description" content="{{ t.description }}">
+		<meta name="twitter:image" content="{{ card }}">
+		<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 		<link rel="stylesheet" href="/styles.css">
 	</head>
 	<body>
@@ -40,7 +50,7 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 				{%- endfor %}
 			</nav>
 			<div class="brand">
-				<img src="/favicon.svg" alt="" width="44" height="44">
+				<img src="/img/logo.png" alt="{{ t.logoAlt }}" width="512" height="512">
 				<h1>{{ t.title }}</h1>
 			</div>
 			<p class="hook">{{ t.hook }}</p>
@@ -55,17 +65,30 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 						{%- for side in ["dont", "do"] %}
 						<div class="mock {{ side }}">
 							<span class="mock-label">{{ e.dontLabel if side == "dont" else e.doLabel }}</span>
-							{%- for m in e[side] %}
-							{%- set p = e.people[m.who] %}
-							<div class="msg">
-								<div class="avatar a-{{ m.who }}" aria-hidden="true">{{ p.initial }}</div>
-								<div>
-									<div class="who">{{ p.name }}{% if p.meta %} <i>{{ p.meta }}</i>{% endif %}</div>
-									<div class="bubble">{{ m.text }}</div>
-									{%- if m.inner %}<p class="inner">{{ m.inner }}</p>{% endif %}
+							<div class="slack">
+								<div class="slack-head"><img src="/img/{{ e.people.junior.avatar }}.png" alt="" width="256" height="256"><b>{{ e.people.junior.name }}</b><span class="presence" aria-hidden="true"></span></div>
+								<div class="slack-body">
+									{%- for m in e[side] %}
+									{%- set p = e.people[m.who] %}
+									<div class="msg">
+										<img class="avatar" src="/img/{{ p.avatar }}.png" alt="" width="256" height="256">
+										<div>
+											<div class="who">{{ p.name }}{% if p.meta %} <i>{{ p.meta }}</i>{% endif %} <time>{{ m.time }}</time></div>
+											<div class="bubble">{{ m.text }}</div>
+											{%- if m.reactions %}
+											<div class="reactions">
+												{%- for r in m.reactions %}
+												<span class="reaction" role="img" aria-label="{{ r.label }}">{% if r.emoji.startsWith(":") %}<img src="/img/emoji/{{ r.emoji | replace(":", "") }}.png" alt="" width="16" height="16">{% else %}<span aria-hidden="true">{{ r.emoji }}</span>{% endif %}<span aria-hidden="true">1</span></span>
+												{%- endfor %}
+											</div>
+											{%- endif %}
+											{%- if m.inner %}<p class="inner">{{ m.inner }}</p>{% endif %}
+										</div>
+									</div>
+									{%- endfor %}
 								</div>
+								<div class="slack-composer" aria-hidden="true">{{ e.composer }}</div>
 							</div>
-							{%- endfor %}
 						</div>
 						{%- endfor %}
 					</div>
@@ -96,6 +119,16 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 					<span class="share-button-label">{{ t.share.copyLabel }}</span>
 				</button>
 				<span class="sr-only" role="status" id="share-status"></span>
+
+				<p class="share-secondary">{{ t.share.secondary }}</p>
+				<div class="emoji-grid">
+					{%- for name in ["no_junior_panic", "junior_panic"] %}
+					<a class="emoji-item" href="/img/emoji/{{ name }}.png" download="{{ name }}.png" title="{{ t.share.emojiDownloadTitle }}">
+						<img src="/img/emoji/{{ name }}.png" alt="" width="32" height="32">
+						<span class="emoji-name">:{{ name }}:</span>
+					</a>
+					{%- endfor %}
+				</div>
 			</section>
 
 			<aside class="junior-view" id="junior" hidden aria-labelledby="h-junior" data-console="{{ t.juniorView.consoleHint }}">

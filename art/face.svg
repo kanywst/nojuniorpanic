@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- panicking face -->
+  <defs><linearGradient id="pale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc3e6"/><stop offset=".38" stop-color="#f6c548"/></linearGradient></defs>
+  <g transform="translate(256 262)">
+    <circle r="168" fill="url(#pale)" stroke="#2a2118" stroke-width="10"/>
+    <!-- brows -->
+    <path d="M-92 -78 q32 -36 62 -14" fill="none" stroke="#2a2118" stroke-width="11" stroke-linecap="round"/>
+    <path d="M92 -78 q-32 -36 -62 -14" fill="none" stroke="#2a2118" stroke-width="11" stroke-linecap="round"/>
+    <!-- eyes -->
+    <ellipse cx="-58" cy="-20" rx="36" ry="42" fill="#fff" stroke="#2a2118" stroke-width="8"/>
+    <ellipse cx="58" cy="-20" rx="36" ry="42" fill="#fff" stroke="#2a2118" stroke-width="8"/>
+    <circle cx="-54" cy="-14" r="9" fill="#2a2118"/>
+    <circle cx="54" cy="-14" r="9" fill="#2a2118"/>
+    <!-- mouth -->
+    <path d="M-62 82 q15 -20 31 0 t31 0 t31 0 t31 0" fill="none" stroke="#2a2118" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- sweat -->
+    <path d="M118 -120 q26 40 10 58 q-20 16 -34 -4 q-8 -20 24 -54z" fill="#6fb6f2" stroke="#2a2118" stroke-width="7"/>
+    <path d="M-140 10 q18 28 6 40 q-14 10 -24 -3 q-5 -14 18 -37z" fill="#6fb6f2" stroke="#2a2118" stroke-width="6"/>
+  </g>
+</svg>

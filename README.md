@@ -25,6 +25,12 @@ Then open `http://localhost:8080`. `npm run build` writes a static build to
 Copy `src/_data/translations/en.yaml` to `<code>.yaml`, translate the values,
 add an entry to `src/_data/languages.json`, and run `npm test`.
 
+## Art
+
+The logo, avatars, social cards, favicons and Slack emoji are drawn as SVG in
+`art/`. After editing one, run `art/render.sh` (needs `rsvg-convert`) to
+regenerate the PNGs in `src/img/`.
+
 ## Inspired by
 
 - [No Meat Proxy](https://github.com/atomfinger/nomeatproxy) (MIT): the layout,
