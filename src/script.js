@@ -1,132 +1,82 @@
 (function () {
-	var store = {
-		get: function (key, fallback) {
-			try {
-				var raw = window.localStorage.getItem(key);
-				var value = raw ? JSON.parse(raw) : fallback;
-				return Array.isArray(value) ? value : fallback;
-			} catch (err) {
-				return fallback;
+	// Copy link (same behaviour as No Meat Proxy's share button).
+	var shareButton = document.getElementById("share-button");
+	if (shareButton) {
+		var shareLabel = shareButton.querySelector(".share-button-label");
+		var defaultLabel = shareLabel.textContent;
+		var resetTimer;
+		shareButton.addEventListener("click", function () {
+			var url = shareButton.getAttribute("data-url");
+			function showCopied() {
+				clearTimeout(resetTimer);
+				shareLabel.textContent = shareButton.getAttribute("data-copied-label");
+				var status = document.getElementById("share-status");
+				if (status) status.textContent = shareButton.getAttribute("data-copied-label");
+				shareButton.classList.add("copied");
+				resetTimer = setTimeout(function () {
+					shareLabel.textContent = defaultLabel;
+					shareButton.classList.remove("copied");
+				}, 1800);
 			}
-		},
-		set: function (key, value) {
-			try {
-				window.localStorage.setItem(key, JSON.stringify(value));
-			} catch (err) {}
-		},
-	};
-
-	function toggle(list, i, on) {
-		var out = list.filter(function (x) { return x !== i; });
-		if (on) out.push(i);
-		return out;
-	}
-
-	// Checker: chips reveal pre-rendered verdict cards.
-	var chips = document.getElementById("chips");
-	if (chips) {
-		var buttons = chips.querySelectorAll(".chip");
-		var picked = store.get("sowhat-picked", []).filter(function (i) { return i < buttons.length; });
-		var empty = document.getElementById("verdict-empty");
-		var renderVerdicts = function () {
-			buttons.forEach(function (b) {
-				var i = Number(b.getAttribute("data-i"));
-				var on = picked.indexOf(i) !== -1;
-				b.setAttribute("aria-pressed", String(on));
-				var card = document.getElementById("verdict-" + i);
-				if (card) card.hidden = !on;
-			});
-			if (empty) empty.hidden = picked.length > 0;
-		};
-		chips.addEventListener("click", function (event) {
-			var b = event.target.closest(".chip");
-			if (!b) return;
-			var i = Number(b.getAttribute("data-i"));
-			picked = toggle(picked, i, picked.indexOf(i) === -1);
-			store.set("sowhat-picked", picked);
-			renderVerdicts();
-		});
-		renderVerdicts();
-	}
-
-	// Inventory: count checks, show the highest message whose min is reached.
-	var checks = document.getElementById("checks");
-	if (checks) {
-		var boxes = checks.querySelectorAll("input[type=checkbox]");
-		var done = store.get("sowhat-done", []).filter(function (i) { return i < boxes.length; });
-		var msgs = document.querySelectorAll(".score-msgs li");
-		var renderScore = function () {
-			var n = done.length;
-			document.getElementById("score").textContent = String(n);
-			document.getElementById("fill").style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
-			var best = null;
-			msgs.forEach(function (li) {
-				if (n >= Number(li.getAttribute("data-min"))) best = li;
-			});
-			msgs.forEach(function (li) { li.hidden = li !== best; });
-		};
-		boxes.forEach(function (box) {
-			box.checked = done.indexOf(Number(box.getAttribute("data-i"))) !== -1;
-		});
-		checks.addEventListener("change", function (event) {
-			var i = Number(event.target.getAttribute("data-i"));
-			done = toggle(done, i, event.target.checked);
-			store.set("sowhat-done", done);
-			renderScore();
-		});
-		renderScore();
-	}
-
-	// One-liners: cycle and copy.
-	var lines = document.querySelectorAll("#lines li");
-	var current = 0;
-	var show = function (i) {
-		lines.forEach(function (li, j) { li.hidden = j !== i; });
-		current = i;
-	};
-	if (lines.length) show(Math.floor(Math.random() * lines.length));
-	var next = document.getElementById("next-line");
-	if (next) {
-		next.addEventListener("click", function () {
-			if (lines.length < 2) return;
-			var step = 1 + Math.floor(Math.random() * (lines.length - 1));
-			show((current + step) % lines.length);
-		});
-	}
-	var copy = document.getElementById("copy-line");
-	if (copy) {
-		var label = copy.textContent;
-		var timer;
-		var flash = function (text, ok) {
-			clearTimeout(timer);
-			copy.textContent = text;
-			copy.classList.toggle("copied", ok);
-			timer = setTimeout(function () {
-				copy.textContent = label;
-				copy.classList.remove("copied");
-			}, 1800);
-		};
-		copy.addEventListener("click", function () {
-			var text = lines[current] ? lines[current].textContent : "";
-			var fallback = function () {
+			function fallbackCopy() {
 				var helper = document.createElement("textarea");
-				helper.value = text;
+				helper.value = url;
 				helper.style.position = "fixed";
 				helper.style.opacity = "0";
 				document.body.appendChild(helper);
 				helper.select();
-				var ok = false;
-				try { ok = document.execCommand("copy"); } catch (err) {}
+				try {
+					document.execCommand("copy");
+				} catch (err) {}
 				document.body.removeChild(helper);
-				flash(copy.getAttribute(ok ? "data-copied" : "data-failed"), ok);
-			};
+				showCopied();
+			}
 			if (navigator.clipboard && navigator.clipboard.writeText) {
-				navigator.clipboard.writeText(text).then(function () {
-					flash(copy.getAttribute("data-copied"), true);
-				}, fallback);
+				navigator.clipboard.writeText(url).then(showCopied, fallbackCopy);
 			} else {
-				fallback();
+				fallbackCopy();
 			}
 		});
 	}
+
+	// Hidden junior's-eye view: open with #junior, or by typing "junior" anywhere.
+	var panel = document.getElementById("junior");
+	if (!panel) return;
+	var hint = panel.getAttribute("data-console");
+	if (hint && window.console && console.log) {
+		console.log("%c" + hint, "font: 14px/1.5 ui-monospace, monospace;");
+	}
+	var heading = document.getElementById("h-junior");
+	var returnTo = null;
+	function open(scroll) {
+		if (panel.hidden) returnTo = document.activeElement;
+		panel.hidden = false;
+		if (scroll && panel.scrollIntoView) panel.scrollIntoView({ block: "start" });
+		if (heading && heading.focus) heading.focus({ preventScroll: true });
+	}
+	function close() {
+		panel.hidden = true;
+		var target = returnTo && returnTo !== document.body && document.contains && document.contains(returnTo) ? returnTo : shareButton;
+		if (target && target.focus) target.focus();
+		returnTo = null;
+		if (window.location.hash === "#junior" && window.history && history.replaceState) {
+			history.replaceState(null, "", window.location.pathname + window.location.search);
+		}
+	}
+	if (window.location.hash === "#junior") open(true);
+	window.addEventListener("hashchange", function () {
+		if (window.location.hash === "#junior") open(true);
+		else panel.hidden = true;
+	});
+	var typed = "";
+	document.addEventListener("keydown", function (event) {
+		if (event.ctrlKey || event.metaKey || event.altKey) return;
+		var target = event.target;
+		if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ""))) return;
+		if (!event.key || event.key.length !== 1) return;
+		typed = (typed + event.key.toLowerCase()).slice(-6);
+		if (typed === "junior") open(true);
+	});
+	var closeButton = document.getElementById("junior-close");
+	if (closeButton) closeButton.addEventListener("click", close);
 })();

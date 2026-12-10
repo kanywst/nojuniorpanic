@@ -16,8 +16,7 @@ const validate = new Ajv({ allErrors: true }).compile(schema);
 
 for (const code of locales) {
 	test(`${code}.yaml matches the schema`, () => {
-		const ok = validate(load(code));
-		assert.ok(ok, JSON.stringify(validate.errors, null, 2));
+		assert.ok(validate(load(code)), JSON.stringify(validate.errors, null, 2));
 	});
 }
 
@@ -32,23 +31,22 @@ test("only the default locale (en) has an empty href", () => {
 	}
 });
 
-test("locales line up item for item, so saved choices mean the same thing in every language", () => {
+test("locales tell the same story: same chat turns, reasons and list lengths", () => {
 	const en = load("en");
 	for (const code of locales) {
 		const t = load(code);
-		assert.equal(t.checker.items.length, en.checker.items.length, `${code}: checker items`);
-		assert.deepEqual(t.checker.items.map((i) => i.tag), en.checker.items.map((i) => i.tag), `${code}: checker tags`);
-		assert.equal(t.inventory.items.length, en.inventory.items.length, `${code}: inventory items`);
-		assert.deepEqual(t.inventory.messages.map((m) => m.min), en.inventory.messages.map((m) => m.min), `${code}: score thresholds`);
-		assert.equal(t.evidence.items.length, en.evidence.items.length, `${code}: evidence items`);
+		for (const side of ["dont", "do"]) {
+			assert.deepEqual(t.example[side].map((m) => m.who), en.example[side].map((m) => m.who), `${code}: ${side} chat`);
+		}
+		assert.equal(t.reasons.length, en.reasons.length, `${code}: reasons`);
+		assert.equal(t.avoidList.length, en.avoidList.length, `${code}: avoidList`);
+		assert.equal(t.insteadList.length, en.insteadList.length, `${code}: insteadList`);
+		assert.equal(t.juniorView.lines.length, en.juniorView.lines.length, `${code}: junior lines`);
 	}
 });
 
-test("score messages start at 0 and climb", () => {
+test("no placeholder copy ships", () => {
 	for (const code of locales) {
-		const mins = load(code).inventory.messages.map((m) => m.min);
-		assert.equal(mins[0], 0);
-		for (let i = 1; i < mins.length; i++) assert.ok(mins[i] > mins[i - 1], `${code}: thresholds must increase`);
-		assert.ok(mins.at(-1) <= load(code).inventory.items.length, `${code}: top threshold reachable`);
+		assert.ok(!/\bTBD\b/.test(JSON.stringify(load(code))), `${code} still has TBD`);
 	}
 });

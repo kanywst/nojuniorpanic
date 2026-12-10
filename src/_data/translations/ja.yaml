@@ -1,332 +1,81 @@
 lang: ja
 title: 後輩が優秀。で？
-description: >-
-  おまえは新卒に負けてない。インチキな比較に負けてるだけだ。優秀な後輩に焦る中堅エンジニアのための、出典つきの説教ページ。
-hook: おまえは新卒に負けてない。インチキな比較に負けてるだけだ。怒る相手を間違えるな。で、仕事に戻れ。
-sentNote: 誰かにこのページを送られたなら、責められてるわけじゃない。送った人も同じことで焦ったことがある。書いたやつもだ。
+description: 後輩のほうができることがある。それは普通のこと。大事なのは、そのあと自分が何をするか。
+hook: 後輩のほうができることがある。それは普通のこと。大事なのは、そのあと自分が何をするか。
+sentNote: このページを誰かに送られたなら、責められてるわけじゃない。送った人も同じことで焦ったことがある。書いた自分もそう。
 langLabel: 言語
-sourceLabel: "出典:"
 
-checker:
-  heading: いま、何に焦ってる？
-  hint: 当てはまるのを全部押せ。判定には全部出典がついてる。データのない励ましは、ただの気休めだからな。
-  empty: どれか押せ。ここに判定が出る。
-  tags:
-    rigged: インチキな比較
-    noise: ノイズ。捨てろ
-    real: ガチ。動け
-  items:
-    - q: 入って数ヶ月の新卒が、自分より鋭い
-      tag: rigged
-      body: >-
-        そりゃそうだ。向こうは、おまえが今年くぐってないフィルターを抜けてきてる。2026年卒の大卒求人倍率は、従業員5000人以上の企業で0.34倍。ざっくり3人に1枠だ。海外のビッグテック上位15社だと、採用に占める新卒は7%まで落ちてる。おまえは、フィルターを通ってない自分まるごとを、生き残った上澄みのいちばん冴えてる瞬間と比べてる。フェアな勝負じゃない。ただの選抜効果だ。
-      cite:
-        text: リクルートワークス研究所「大卒求人倍率調査（2026年卒）」
-        url: https://www.works-i.com/surveys/item/250424_recruitment_saiyo_ratio.pdf
-    - q: 新しいことを吸収するのが速すぎる
-      tag: rigged
-      body: >-
-        処理速度のピークは18歳前後。語彙は60代まで伸び続ける。4万8537人を調べた研究では、全部の能力が同時にピークになる年齢はなかった。おまえは向こうに有利なトラックで勝負して、自分に有利なトラックを無視してる。
-      cite:
-        text: Hartshorne & Germine, Psychological Science (2015)
-        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/
-    - q: AIの使い方が、向こうのほうが圧倒的にうまい
-      tag: real
-      body: >-
-        これは本当。で、史上いちばん安く埋まる差でもある。業務でAIエージェントを使ってる人は、20代で48.9%、30代で29.7%。才能じゃなくて習慣の差だ。それにAIは経験の浅い人ほど効く。サポート窓口の研究では、AIありで入社2ヶ月の人が、AIなしで6ヶ月超の人と同じくらいの成果を出してた。AIは王冠じゃなくて、ただのスロープだ。今週乗れ。
-      cite:
-        text: レバテック「IT人材白書2026」
-        url: https://levtech.jp/files/doc/levtech_research_2026.pdf
-    - q: 向こうのほうがPRをたくさん出してる
-      tag: noise
-      body: >-
-        開発者4867人の実地実験で、AIのコーディング支援は完了PR数を約26%増やした。伸びたのは入社が浅い人とジュニアで、在籍の長い人では有意な伸びはなかった。PRが増えるのは、ツールがそういうものだからだ。そのPRが正しいかを見るのは、相変わらず誰かの仕事。誰のだと思う？
-      cite:
-        text: Cui, Demirer ほか「The Effects of Generative AI on High-Skilled Work」
-        url: https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf
-    - q: 最近、誰も自分に質問してこない
-      tag: real
-      body: >-
-        AIに聞いてるんだよ。それはいい。Anthropicの2026年の実験だと、AIを使って新しいライブラリを学んだ人は理解度テストが50%、手で書いた人は67%。いちばん差がついたのはデバッグだった。その差が、いまのおまえの仕事だ。何か壊れたら隣に座れ。聞かれるのを待つな。
-      cite:
-        text: Anthropic, AI assistance and coding skills (2026)
-        url: https://www.anthropic.com/research/AI-assistance-coding-skills
-    - q: 向こうのコードがうますぎて、自分のレビューに価値がない気がする
-      tag: noise
-      body: >-
-        Microsoftのレビューコメント150万件を調べた研究では、そのファイルを前にレビューしたことがある人のコメントは65〜71%が役に立った。初めて見る人は32〜37%。ほぼ2倍だ。効いてたのは「そのコードを知ってること」で、社歴じゃない。おまえはコードを知ってる。使え。
-      cite:
-        text: Bosu, Greiler & Bird「Characteristics of Useful Code Reviews」(2015)
-        url: https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/bosu2015useful.pdf
-    - q: 周りはみんな平気そう。しんどいのは自分だけ
-      tag: rigged
-      body: >-
-        人は、他人がしんどい思いをしている頻度を一貫して低く見積もる。理由のひとつは、みんな隠してるから。おまえは自分の内側と他人の外側を比べてる。外側は、編集済みだ。
-      cite:
-        text: Jordan ほか「Misery Has More Company Than People Think」(2011)
-        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214/
-    - q: 自分はたまたまここにいるだけの偽物だ
-      tag: noise
-      body: >-
-        62本の研究、1万4161人をまとめたレビューでは、インポスター感覚は学生からキャリア終盤の専門職まで、どこにでもあった。割合は測り方しだいで9%から82%。それは感覚であって、人事評価じゃない。
-      cite:
-        text: Bravata ほか, Journal of General Internal Medicine (2020)
-        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7174434/
-    - q: 狙ってた役割を後輩に取られた
-      tag: real
-      body: >-
-        これは刺さる。そしてガチだ。正直な質問を2つ。相手が年上でも同じくらい悔しかったか？ まさにこれを経験したエンジニアは、その問いで、自分が年齢で人を見ていたことに気づいた、と書いてる。もうひとつ。向こうが見せて、おまえが見せてなかったものは何だ？ マネージャーに差を具体的に聞け。で、埋めるか、別の山を選べ。
-      cite:
-        text: 実際に経験したエンジニアの記事（note）
-        url: https://note.com/boma_san/n/n2635e3fd1e68
-    - q: AIのせいで、自分の経験が無価値になった
-      tag: real
-      body: >-
-        一部はそう。Kent Beckは2023年にこう書いた。「自分のスキルの90%の価値はゼロになった。残り10%のレバレッジは1000倍になった」。その10%は地味に聞こえるやつだ。ビジョンを持つこと、マイルストーンを切ること、設計を制御し続けること。仕事は消えてない。一段上に移っただけだ。ついていけ。
-      cite:
-        text: Kent Beck, Substack note (2023)
-        url: https://substack.com/profile/24333739-kent-beck/note/c-14900163
-
-example1:
-  heading: AIで見栄を張るな。取引しろ
+example:
+  heading: 張り合わずに、お礼を言って、聞く
+  setting: "設計レビューで質問に詰まったところを、後輩が代わりに答えてくれた。そのあとのDMで:"
   dontLabel: ✕ やりがち
-  doLabel: ✓ こうしろ
-  junior:
-    initial: 新
-    name: 新卒
-    meta: 入社4ヶ月
-  you:
-    initial: 俺
-    name: おまえ
-    meta: 5年目
-  question: 先輩、AI使って開発してます？ 1週間かかってた実装が2日で終わりました
-  dontAnswer: ああ、まあ…ChatGPTはたまに使ってるよ
-  dontInner: （エージェントは触ったこともない。話題を変える）
-  doAnswer: >-
-    おまえほどは使えてないな。明日セットアップ見せてくれない？ 代わりに、課金まわりを触るPRはマージ前に声かけて。壊れやすい3か所を教える
-  paragraphs:
-    - >-
-      見栄で稼げるのは、せいぜい1週間だ。「知らない、見せて」はタダで言えて、セットアップまで手に入る。
-    - >-
-      AIは経験の浅い人ほど効く。だから向こうが先に着いたのは当たり前。それに、いい方向の嫉妬（自分も頑張ろうと思えるやつ）が効くのは、「自分も追いつける」と思えるときだけだ。追いつける。才能じゃなくて、道具だから。
-  consequencesIntro: "見栄を張ると:"
-  consequences:
-    - だいたいすぐバレる。
-    - 後輩が何も持ってこなくなる。
-    - 週末で埋まる差が、ずっと開いたまま。
-  avoidHeading: "やめろ:"
-  avoidList:
-    - 後輩が盛り上がってるツールを、知ってるふりをする。
-    - 向こうの速さを「AIのおかげでしょ」で片づける。
-    - 夜中にこっそり詰め込んで、前から知ってた顔をする。
-  insteadHeading: "こうしろ:"
-  insteadList:
-    - 「それ知らない。見せて」と言う。
-    - 向こうの道具と、おまえの文脈を交換する。
-    - 今週、本物のチケットでエージェントを回す。チュートリアルじゃなくて。
-  closing: 勝負じゃない。取引だ。
+  doLabel: ✓ こうする
+  people:
+    you:
+      initial: 自
+      name: 自分
+    junior:
+      initial: 後
+      name: 後輩
+  dont:
+    - who: you
+      text: さっきのあれ、ちょうど言おうと思ってたんだけどね
+      inner: （言おうと思ってなかった）
+    - who: junior
+      text: あ、すみません…
+  do:
+    - who: you
+      text: さっきは助かった、ありがとう。あそこ、なんで知ってたの？
+    - who: junior
+      text: いえ、たまたま調べてただけです
 
-example2:
-  heading: きれいなPRほど、ちゃんとレビューしろ
-  dontLabel: ✕ やりがち
-  doLabel: ✓ こうしろ
-  you:
-    initial: 俺
-    name: おまえ
-  dontComment: LGTM 👍 きれい！
-  doComment: >-
-    書き方はきれい。ただ user には権限も乗ってて、退職者のアクセスは即時に切る要件がある。TTLが1時間だと、最大1時間残る。権限が変わったときにキャッシュを消す経路、足せる？
-  paragraphs:
-    - >-
-      AIで70%まではすぐ行く。Addy Osmaniいわく「残りの30%こそ、経験のあるエンジニアが給料を稼ぐ場所だ」。その30%は、誰も書いてない要件であり、運用の癖であり、去年の障害だ。
-    - >-
-      Microsoftのレビューの話を思い出せ。レビューを役に立つものにしてたのは、そのファイルを前に見たことがあるかどうか。年次じゃない。文脈だ。入って4ヶ月の人には、どれだけ鋭くてもまだ持てない。
-  avoidHeading: "やめろ:"
-  avoidList:
-    - 自分より賢そうなコードだから、LGTMだけ押す。
-    - 先輩っぽさを出すために、命名の重箱の隅をつつく。
-  insteadHeading: "こうしろ:"
-  insteadList:
-    - 要件・運用・壊れ方の観点で刺す。
-    - 経緯は書いて残す。次のレビュアーのために。
-  closing: おまえのレビューは、まだ必要とされてる。ちゃんと効かせろ。
+reasonsIntro: "知っておくといいこと:"
+reasons:
+  - lead: 焦ってるのは自分だけじゃない。
+    body: この気持ちを書いている経験豊富なエンジニアは、たくさんいる。感情そのものは問題じゃない。
+  - lead: 本当に気をつけたいのは、嫉妬とセットで出てくる行動。
+    body: >-
+      職場の嫉妬の研究では、嫉妬で本人の成果が落ちるわけではなかった。目立ったのは、相手を外す・足を引っ張る・当たりがきつくなる、という行動。気をつけるべきはそっち。
+  - lead: 聞いても、思うほど評価は下がらない。
+    body: >-
+      人は「無能に見えるのが怖くて」相談を避けるけど、実験では、難しい課題で相談された側は、相談してきた人をむしろ有能だと評価した。簡単な課題では差がなかった。
 
-angry:
-  heading: 怒るなら、正しい相手に怒れ
-  items:
-    - lead: インチキなスコアボードに。
-      body: >-
-        自分のぐちゃぐちゃな仕事全部 対 選び抜かれた新卒のいちばん冴えた瞬間。仕事でそんなベンチマークが出てきたら、おまえは絶対に突っ返す。頭の中でも突っ返せ。
-    - lead: 焦りを売ってるやつらに。
-      body: >-
-        「1日でAIをマスター」「もう年次なんて関係ない」。まさにこの焦りで稼いでる講座やスレッドだ。タブを閉じろ。
-    - lead: 年次＝序列っていう考え方に。
-      body: >-
-        「5年目なんだから上にいなきゃいけない」。本当のバグはそこだ。できることで並べ直せば、後輩は脅威じゃなくなって、ただのチームメイトになる。
-    - lead: 後輩には怒るな。
-      body: >-
-        向こうは何も悪くない。優秀なだけだ。優秀な後輩がいるチームは勝つ。怒るならスコアボードに怒れ。選手にじゃない。
+avoidHeading: "やっても得しないこと:"
+avoidList:
+  - 前から知ってたふりをする。
+  - 向こうの速さを「若いから」「AIのおかげ」で片づける。
+  - 会議や決める場から、それとなく外す。
+insteadHeading: "効くこと:"
+insteadList:
+  - 「それ知らない。教えてもらえる？」と言う。
+  - 助けてもらったら、ありがとうと言う。
+  - PRに細かくツッコミたくなったら、嫉妬じゃないか疑う。
+closing: 勝ち負けの話じゃない。
+care: （2週間以上眠れない、何も楽しめないなら、それはやる気の問題じゃないかもしれない。医療機関か、信頼できる人に相談を。今つらいなら、2週間待たなくていい。厚生労働省の「こころの耳」にも相談窓口がある。）
 
-inventory:
-  heading: 5年分の領収書
-  intro: 実際にやったことにチェックしろ。盛るな。でも謙遜もするな。
-  items:
-    - 本番障害で一次対応をしたことがある
-    - 変な仕様が「なんでこうなってるのか」を、経緯込みで説明できる
-    - 他チームに、すぐ助けてくれる人が3人以上いる
-    - 「それはやらない」と言ってプロジェクトを止めたことがある
-    - 見積もりがなぜ外れるのか説明できる
-    - 自分で書いたコードを、自分の判断で消したことがある
-    - 新人や後輩のオンボーディングをやったことがある
-    - 燃えかけた案件を着地させたことがある
-    - 他チームと揉めた仕様を、出せる形まで落とし込んだことがある
-    - 3年前の自分のコードを見て「うわっ」と思える
-  messages:
-    - min: 0
-      text: ゼロ？ まだ5年目じゃないか、謙遜しすぎだ。もう一回見ろ。
-    - min: 1
-      text: それだけで、もう新卒が持ってないものだ。ゼロじゃない。
-    - min: 4
-      text: 十分持ってる。書き出したことがないだけだ。
-    - min: 7
-      text: 普通に強い。焦ってる暇があったら、これを後輩に渡せ。
-    - min: 10
-      text: 全部ついた。おまえは後輩のライバルじゃない。後輩にとってのズルい味方だ。
+share:
+  prompt: 後輩のことで焦ってる人に送ってみて。自分あてでもいい。
+  copyLabel: リンクをコピー
+  copiedLabel: コピーした
 
-important:
-  heading: でも、ここはおまえの責任だ
-  items:
-    - lead: 学ぶのをやめたら、そのときは本当に抜かれる。
-      body: 焦ってるのは、まだ止まってない証拠だ。後輩から、普通に学べ。
-    - lead: 書き出してない経験は、評価の場では存在しない。
-      body: 上の領収書を、次の1on1でそのまま口に出せ。
-    - lead: AIは使え。マジで。
-      body: >-
-        差の正体が「向こうは道具を使ってて、おまえは使ってない」なら、それは週末で埋まる。宿命じゃない。おまえの強みは、AI＋文脈だ。
-    - lead: 「知らない」と言え。
-      body: >-
-        チームが学ぶのは、質問したりミスを認めたりしても責められないときだ。その空気を作るのは、後輩よりおまえのほうだ。
-    - lead: 何週間も眠れないなら、それはやる気の問題じゃない。
-      body: >-
-        気分の落ち込みや何も楽しめない状態が2週間以上続く、または仕事に支障が出てるなら、医療機関か、こころの耳の相談窓口（厚生労働省）に話せ。しんどさが強いなら、2週間待たなくていい。
-
-quotes:
-  heading: もっとうまく言ってた人たち
-  items:
-    - text: >-
-        The value of 90% of my skills just dropped to $0. The leverage for the remaining 10% went up
-        1000x. I need to recalibrate.
-      translation: 自分のスキルの90%の価値はゼロになった。残り10%のレバレッジは1000倍になった。調整し直さなきゃ。
-      who: Kent Beck, 2023
-      url: https://substack.com/profile/24333739-kent-beck/note/c-14900163
-    - text: Writing code is the easiest part of software engineering, and it's getting easier by the day.
-      translation: コードを書くのは、ソフトウェアエンジニアリングでいちばん簡単な部分だ。しかも日に日に簡単になってる。
-      who: Charity Majors, 2024
-      url: https://charity.wtf/p/generative-ai-is-not-going-to-build-your-engineering-team-for-you
-    - text: >-
-        If you ask, nearly everybody will wholeheartedly agree that hiring junior engineers is a good
-        thing…and someone else should do it.
-      translation: 聞けば、ほぼ全員が「ジュニアを採るのはいいことだ」と心から同意する。…で、それは誰か他の人がやるべきだ、と。
-      who: Charity Majors, 2024
-      url: https://charity.wtf/p/generative-ai-is-not-going-to-build-your-engineering-team-for-you
-    - text: The remaining 30% is where experienced engineers earn their keep.
-      translation: 残りの30%こそ、経験のあるエンジニアが給料を稼ぐ場所だ。
-      who: Addy Osmani, The 70% problem
-      url: https://addyosmani.com/agentic-engineering/the-70-percent-problem/
-    - text: Senior engineers don't know everything.
-      translation: シニアエンジニアは、何でも知ってるわけじゃない。
-      who: John Allspaw, 2012
-      url: https://www.kitchensoap.com/2012/10/25/on-being-a-senior-engineer/
-    - text: >-
-        You don't wake up one day and you are "senior" just because your title reflects that upon a
-        promotion.
-      translation: 昇進して肩書きが変わったからって、ある朝起きたら「シニア」になってるわけじゃない。
-      who: John Allspaw, 2012
-      url: https://www.kitchensoap.com/2012/10/25/on-being-a-senior-engineer/
-    - text: LLMs are no replacement for human intuition and experience.
-      translation: LLMは、人間の直感と経験の代わりにはならない。
-      who: Simon Willison, 2025
-      url: https://simonwillison.net/2025/Mar/11/using-llms-for-code/
-    - text: >-
-        If you're really not sure what to do after reading this far, go ask a junior developer for
-        help.
-      translation: ここまで読んでも何をすればいいか本当にわからないなら、ジュニアに助けを求めに行け。
-      who: Steve Yegge, 2025
-      url: https://sourcegraph.com/blog/revenge-of-the-junior-developer
-
-evidence:
-  heading: 領収書（出典）
-  intro: このページの数字は全部ここから。研究に注意点があるものは、横に書いてある。
-  items:
-    - claim: 2026年卒の大卒求人倍率は、従業員5000人以上の企業で0.34倍（全体は1.66倍）。
-      source: リクルートワークス研究所（2025）
-      url: https://www.works-i.com/surveys/item/250424_recruitment_saiyo_ratio.pdf
-    - claim: >-
-        時価総額上位15社のテック企業で、採用に占める新卒は7%。新卒採用は2023年比で25%減、2019年比で50%超の減少。全職種の数字で、同社の独自データ。
-      source: SignalFire, State of Tech Talent 2025
-      url: https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025
-    - claim: >-
-        AIの影響を受けやすい職種の22〜25歳の雇用は、本来の水準より19%低い。年上の層にはこの差がない。著者自身が「因果の推定ではなく記述的な事実」と書いている。
-      source: Brynjolfsson, Chandar & Chen「Canaries in the Coal Mine?」(2026年8月)
-      url: https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
-    - claim: >-
-        AI支援でサポート担当の生産性は平均15%、経験の浅い層では30%上がった。AIありの入社2ヶ月が、AIなしの6ヶ月超と同等。
-      source: Brynjolfsson, Li & Raymond「Generative AI at Work」(QJE 2025)
-      url: https://economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf
-    - claim: >-
-        AIのコーディング支援で、3社の開発者4867人の完了PR数が約26%増。伸びたのは入社が浅い人とジュニアで、在籍の長い人では有意な伸びなし。
-      source: Cui, Demirer ほか
-      url: https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf
-    - claim: AIを使って学んだ人の理解度テストは50%、手で書いた人は67%。差が最大だったのはデバッグ。対象は主にジュニアの52人。
-      source: Shen & Tamkin, Anthropic（2026）
-      url: https://www.anthropic.com/research/AI-assistance-coding-skills
-    - claim: >-
-        そのファイルを前にレビューした人の有用コメント率は65〜71%、初めての人は32〜37%。社歴の効果は1年目で頭打ちになる。
-      source: Bosu, Greiler & Bird, MSR 2015
-      url: https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/bosu2015useful.pdf
-    - claim: 業務でのAIエージェント利用率は、20代48.9%、30代29.7%（IT人材3,000人）。
-      source: レバテック「IT人材白書2026」
-      url: https://levtech.jp/files/doc/levtech_research_2026.pdf
-    - claim: 新卒に求めるプログラミングスキルの水準が、過去3年以内に上がったと答えた企業は7割超。
-      source: レバテック「IT人材白書2026」
-      url: https://levtech.jp/files/doc/levtech_research_2026.pdf
-    - claim: 全部の認知能力が同時にピークになる年齢はない（4万8537人）。
-      source: Hartshorne & Germine（2015）
-      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/
-    - claim: 人は、他人がネガティブな感情を抱く頻度を低く見積もる（強さではなく頻度）。学生サンプルなので、傾向として読むこと。
-      source: Jordan ほか（2011）
-      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214/
-    - claim: インポスター感覚は62本の研究・1万4161人で、測り方しだいで9〜82%。
-      source: Bravata ほか（2020）
-      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7174434/
-    - claim: いい方向の嫉妬は成績を上げた。ただし「自分も伸びられる」と思えたときだけ。
-      source: van de Ven, Zeelenberg & Pieters（2011）
-      url: https://www.nielsvandeven.nl/publications/23386-why-envy-outperforms-admiration
-    - claim: 51チームで、心理的安全性はチームの学習行動と関連していた。
-      source: Edmondson（1999）
-      url: https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Performance/Edmondson%20Psychological%20safety.pdf
-
-oneLiner:
-  heading: "びしっと一言:"
+juniorView:
+  sourceHint: "psst. ページのどこかで junior とタイプするか、URL に #junior を付けてみて。"
+  consoleHint: "psst. 後輩の側からも見てみる？ ページのどこかで junior とタイプするか、URL に #junior を付けてみて。"
+  heading: 後輩の席から見ると
+  intro: 後輩も、たぶん焦ってる。後輩が先輩について書いたものを読むと、こんな声が出てくる。
   lines:
-    - 後輩が優秀？ チームの勝ちだ。おまえは何も失ってない。
-    - 比べるなら5年前の自分と比べろ。選び抜かれた新卒の、いちばん冴えた日と比べるな。
-    - 「知らない、見せて」が言えるのは、強い先輩だ。
-    - 向こうには速さがある。おまえには文脈がある。両方出荷しろ。
-    - 抜かれる先輩は、だいたい良い先輩だ。足を引っ張る先輩が最悪だ。
-    - 怒るならスコアボードに怒れ。選手にじゃない。
-    - 知識はAIで並ぶ。判断は、まだおまえの仕事だ。
-    - 書き出してない経験は存在しない。今日書け。
-    - AIは王冠じゃない。スロープだ。乗れ。
-    - 勝負じゃない。取引だ。
-  next: もう一発
-  copy: コピーして、焦ってる同期に送る
-  copied: コピーした
-  copyFail: コピーできなかった。上の文を選択してくれ
+    - text: 正直、先輩が速すぎて焦ってます。
+    - text: AIとの1時間より、先輩との10分のほうが助かる。
+    - text: 聞きすぎて先輩の時間を溶かしてないか、毎回こわい。
+    - text: 「これ前も言ったよね」がいちばん刺さる。萎縮する。
+    - text: 先輩が「わからん、一緒に調べよう」と言うと、わからないって言っていいんだと思える。
+    - text: いちばん怖い先輩が「全然わからん」って目の前でググり始めたのが、どの勉強会よりも効いた。
+  closing: 後輩に効くのは、すごい先輩より、聞きやすい先輩。
+  closeLabel: 閉じる
 
 footer:
-  inspiredByHeading: "恥ずかしげもなくパクった元ネタ:"
+  inspiredByHeading: "元ネタ（デザインも構成もほぼパクった）:"
   alsoAvailable: "ほかの言語:"
   sourcePrefix: "ソースは "
   sourceSuffix: " にある。"
-  disclaimer: （自作自演です。自分を励ますために、半分AIと書いた。後輩は本当に優秀。）
+  disclaimer: （後輩は本当に優秀。）

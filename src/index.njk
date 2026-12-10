@@ -32,6 +32,7 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 		<link rel="stylesheet" href="/styles.css">
 	</head>
 	<body>
+		<!-- {{ t.juniorView.sourceHint }} -->
 		<main>
 			<nav class="langs" aria-label="{{ t.langLabel }}">
 				{%- for l in languages %}
@@ -45,171 +46,76 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 			<p class="hook">{{ t.hook }}</p>
 			<p class="sent-note">{{ t.sentNote }}</p>
 
-			<section aria-labelledby="h-check">
-				<h3 id="h-check" class="sub-heading first">{{ t.checker.heading }}</h3>
-				<p class="lead">{{ t.checker.hint }}</p>
-				<div class="chips" id="chips">
-					{%- for item in t.checker.items %}
-					<button type="button" class="chip" id="chip-{{ loop.index0 }}" data-i="{{ loop.index0 }}" aria-pressed="false">{{ item.q }}</button>
-					{%- endfor %}
-				</div>
-				<div class="verdicts" aria-live="polite">
-					<p class="empty" id="verdict-empty">{{ t.checker.empty }}</p>
-					{%- for item in t.checker.items %}
-					<div class="verdict v-{{ item.tag }}" id="verdict-{{ loop.index0 }}" hidden>
-						<span class="tag">{{ t.checker.tags[item.tag] }}</span>
-						<p class="q">{{ item.q }}</p>
-						<p>{{ item.body }}</p>
-						{%- if item.cite %}<p class="cite">{{ t.sourceLabel }} <a href="{{ item.cite.url }}">{{ item.cite.text }}</a></p>{% endif %}
-					</div>
-					{%- endfor %}
-				</div>
-			</section>
-
 			<section class="examples">
-				{%- set e = t.example1 %}
+				{%- set e = t.example %}
 				<div class="example">
-					<h3>{{ e.heading }}</h3>
+					<h2>{{ e.heading }}</h2>
+					{%- if e.setting %}<p class="setting">{{ e.setting }}</p>{% endif %}
 					<div class="mock-pair">
 						{%- for side in ["dont", "do"] %}
 						<div class="mock {{ side }}">
 							<span class="mock-label">{{ e.dontLabel if side == "dont" else e.doLabel }}</span>
+							{%- for m in e[side] %}
+							{%- set p = e.people[m.who] %}
 							<div class="msg">
-								<div class="avatar a-junior" aria-hidden="true">{{ e.junior.initial }}</div>
-								<div><div class="who">{{ e.junior.name }} <i>{{ e.junior.meta }}</i></div><div class="bubble">{{ e.question }}</div></div>
-							</div>
-							<div class="msg">
-								<div class="avatar a-you" aria-hidden="true">{{ e.you.initial }}</div>
-								<div><div class="who">{{ e.you.name }} <i>{{ e.you.meta }}</i></div><div class="bubble">{{ e.dontAnswer if side == "dont" else e.doAnswer }}</div>
-								{%- if side == "dont" and e.dontInner %}<p class="inner">{{ e.dontInner }}</p>{% endif %}</div>
-							</div>
-						</div>
-						{%- endfor %}
-					</div>
-					{%- for p in e.paragraphs %}<p>{{ p }}</p>{% endfor %}
-					{%- if e.consequences %}
-					<p>{{ e.consequencesIntro }}</p>
-					<ul class="note-list">{% for item in e.consequences %}<li>{{ item }}</li>{% endfor %}</ul>
-					{%- endif %}
-					<div class="list-pair">
-						<div><p>{{ e.avoidHeading }}</p><ul class="note-list marked dont-list">{% for item in e.avoidList %}<li>{{ item }}</li>{% endfor %}</ul></div>
-						<div><p>{{ e.insteadHeading }}</p><ul class="note-list marked do-list">{% for item in e.insteadList %}<li>{{ item }}</li>{% endfor %}</ul></div>
-					</div>
-					<p class="closing">{{ e.closing }}</p>
-				</div>
-
-				{%- set e = t.example2 %}
-				<div class="example">
-					<h3>{{ e.heading }}</h3>
-					<div class="mock-pair">
-						{%- for side in ["dont", "do"] %}
-						<div class="mock {{ side }}">
-							<span class="mock-label">{{ e.dontLabel if side == "dont" else e.doLabel }}</span>
-							<div class="review">
-								<div class="diff-file">{{ diff.file }}</div>
-								{%- for line in diff.lines %}
-								<div class="diff-line{% if line.add %} add{% endif %}">{{ line.text }}</div>
-								{%- if loop.index == diff.commentAfter %}
-								<div class="review-thread">
-									<div class="msg">
-										<div class="avatar a-you" aria-hidden="true">{{ e.you.initial }}</div>
-										<div><div class="who">{{ e.you.name }}</div>{{ e.dontComment if side == "dont" else e.doComment }}</div>
-									</div>
+								<div class="avatar a-{{ m.who }}" aria-hidden="true">{{ p.initial }}</div>
+								<div>
+									<div class="who">{{ p.name }}{% if p.meta %} <i>{{ p.meta }}</i>{% endif %}</div>
+									<div class="bubble">{{ m.text }}</div>
+									{%- if m.inner %}<p class="inner">{{ m.inner }}</p>{% endif %}
 								</div>
-								{%- endif %}
-								{%- endfor %}
 							</div>
+							{%- endfor %}
 						</div>
 						{%- endfor %}
 					</div>
-					{%- for p in e.paragraphs %}<p>{{ p }}</p>{% endfor %}
-					<div class="list-pair">
-						<div><p>{{ e.avoidHeading }}</p><ul class="note-list marked dont-list">{% for item in e.avoidList %}<li>{{ item }}</li>{% endfor %}</ul></div>
-						<div><p>{{ e.insteadHeading }}</p><ul class="note-list marked do-list">{% for item in e.insteadList %}<li>{{ item }}</li>{% endfor %}</ul></div>
-					</div>
-					<p class="closing">{{ e.closing }}</p>
-				</div>
-			</section>
 
-			<section aria-labelledby="h-angry" class="angry">
-				<h3 id="h-angry" class="sub-heading">{{ t.angry.heading }}</h3>
-				<ul class="note-list marked angry-list">
-					{%- for item in t.angry.items %}
-					<li><b>{{ item.lead }}</b> {{ item.body }}</li>
-					{%- endfor %}
-				</ul>
-			</section>
-
-			<section aria-labelledby="h-inv">
-				<h3 id="h-inv" class="sub-heading">{{ t.inventory.heading }}</h3>
-				<p class="lead">{{ t.inventory.intro }}</p>
-				<div class="checks" id="checks">
-					{%- for item in t.inventory.items %}
-					<label class="check"><input type="checkbox" id="inv-{{ loop.index0 }}" data-i="{{ loop.index0 }}"><span>{{ item }}</span></label>
-					{%- endfor %}
-				</div>
-				<div class="meter" aria-live="polite">
-					<div class="score"><span id="score">0</span> <small>/ {{ t.inventory.items | length }}</small></div>
-					<div class="bar"><i id="fill"></i></div>
-					<ul class="score-msgs">
-						{%- for m in t.inventory.messages %}
-						<li data-min="{{ m.min }}"{% if not loop.first %} hidden{% endif %}>{{ m.text }}</li>
+					<p>{{ t.reasonsIntro }}</p>
+					<ul class="note-list reasons">
+						{%- for r in t.reasons %}
+						<li><b>{{ r.lead }}</b> {{ r.body }}</li>
 						{%- endfor %}
 					</ul>
+
+					<div class="list-pair">
+						<div><p>{{ t.avoidHeading }}</p><ul class="note-list marked dont-list">{% for item in t.avoidList %}<li>{{ item }}</li>{% endfor %}</ul></div>
+						<div><p>{{ t.insteadHeading }}</p><ul class="note-list marked do-list">{% for item in t.insteadList %}<li>{{ item }}</li>{% endfor %}</ul></div>
+					</div>
+					<p class="closing">{{ t.closing }}</p>
+					<p class="care">{{ t.care }}</p>
 				</div>
-			</section>
-
-			<section aria-labelledby="h-imp">
-				<h3 id="h-imp" class="sub-heading">{{ t.important.heading }}</h3>
-				<ul class="note-list marked imp-list">
-					{%- for item in t.important.items %}
-					<li><b>{{ item.lead }}</b> {{ item.body }}</li>
-					{%- endfor %}
-				</ul>
-			</section>
-
-			<section aria-labelledby="h-q">
-				<h3 id="h-q" class="sub-heading">{{ t.quotes.heading }}</h3>
-				<div class="quotes">
-					{%- for q in t.quotes.items %}
-					<figure class="quote">
-						<blockquote lang="en">{{ q.text }}</blockquote>
-						{%- if q.translation %}<p class="tr">{{ q.translation }}</p>{% endif %}
-						<figcaption><a href="{{ q.url }}">{{ q.who }}</a></figcaption>
-					</figure>
-					{%- endfor %}
-				</div>
-			</section>
-
-			<section aria-labelledby="h-ev">
-				<h3 id="h-ev" class="sub-heading">{{ t.evidence.heading }}</h3>
-				<p class="lead">{{ t.evidence.intro }}</p>
-				<ul class="evidence">
-					{%- for item in t.evidence.items %}
-					<li><span>{{ item.claim }}</span> <a href="{{ item.url }}">{{ item.source }}</a></li>
-					{%- endfor %}
-				</ul>
 			</section>
 
 			<section class="share">
-				<p class="share-prompt">{{ t.oneLiner.heading }}</p>
-				<ul class="lines" id="lines" aria-live="polite">
-					{%- for line in t.oneLiner.lines %}
-					<li{% if not loop.first %} hidden{% endif %}>{{ line }}</li>
+				<p>{{ t.share.prompt }}</p>
+				<button type="button" class="share-button" id="share-button" data-url="{{ pageUrl }}" data-copied-label="{{ t.share.copiedLabel }}">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M10 13a5 5 0 0 0 7.07 0l1.93-1.93a5 5 0 0 0-7.07-7.07L10.5 5.5"></path>
+						<path d="M14 11a5 5 0 0 0-7.07 0L5 12.93a5 5 0 0 0 7.07 7.07L13.5 18.5"></path>
+					</svg>
+					<span class="share-button-label">{{ t.share.copyLabel }}</span>
+				</button>
+				<span class="sr-only" role="status" id="share-status"></span>
+			</section>
+
+			<aside class="junior-view" id="junior" hidden aria-labelledby="h-junior" data-console="{{ t.juniorView.consoleHint }}">
+				<h2 id="h-junior" class="sub-heading" tabindex="-1">{{ t.juniorView.heading }}</h2>
+				<p>{{ t.juniorView.intro }}</p>
+				<ul class="note-list junior-lines">
+					{%- for l in t.juniorView.lines %}
+					<li>{{ l.text }}</li>
 					{%- endfor %}
 				</ul>
-				<div class="buttons">
-					<button type="button" class="share-button" id="next-line">{{ t.oneLiner.next }}</button>
-					<button type="button" class="share-button" id="copy-line" data-copied="{{ t.oneLiner.copied }}" data-failed="{{ t.oneLiner.copyFail }}">{{ t.oneLiner.copy }}</button>
-				</div>
-			</section>
+				<p class="closing">{{ t.juniorView.closing }}</p>
+				<button type="button" class="share-button" id="junior-close">{{ t.juniorView.closeLabel }}</button>
+			</aside>
 
 			<footer>
 				<p>{{ t.footer.inspiredByHeading }}</p>
 				<ul>
-					<li><a href="https://nomeatproxy.com/">No Meat Proxy</a> (<a href="https://github.com/atomfinger/nomeatproxy">GitHub</a>, MIT)</li>
-					<li><a href="https://dontasktoask.com/">Don't ask to ask, just ask</a></li>
-					<li><a href="https://nohello.net/">No Hello</a></li>
+					<li lang="en"><a href="https://nomeatproxy.com/">No Meat Proxy</a> (<a href="https://github.com/atomfinger/nomeatproxy">GitHub</a>, MIT)</li>
+					<li lang="en"><a href="https://nohello.net/">No Hello</a></li>
+					<li lang="en"><a href="https://dontasktoask.com/">Don't ask to ask, just ask</a></li>
 				</ul>
 				<p>{{ t.footer.alsoAvailable }}{% for l in languages | exceptCode(code) %} <a href="/{{ l.href }}" hreflang="{{ l.hreflang }}" lang="{{ l.lang }}">{{ l.name }}</a>{% endfor %}</p>
 				<p>{{ t.footer.sourcePrefix }}<a href="{{ site.repo }}">GitHub</a>{{ t.footer.sourceSuffix }}</p>

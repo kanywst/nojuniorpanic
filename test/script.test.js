@@ -8,127 +8,132 @@ import { fileURLToPath } from "node:url";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const script = fs.readFileSync(path.join(root, "src", "script.js"), "utf8");
 
-// A minimal fake DOM: just enough of the elements script.js touches.
+const focused = { el: null };
+
 function el(attrs = {}) {
 	const listeners = {};
 	return {
 		hidden: false,
-		checked: false,
 		textContent: attrs.text ?? "",
-		style: {},
 		attrs,
-		classList: { set: new Set(), add(c) { this.set.add(c); }, remove(c) { this.set.delete(c); }, toggle(c, on) { on ? this.set.add(c) : this.set.delete(c); } },
+		tagName: attrs.tag ?? "DIV",
+		classList: { set: new Set(), add(c) { this.set.add(c); }, remove(c) { this.set.delete(c); } },
 		getAttribute(name) { return this.attrs[name] ?? null; },
-		setAttribute(name, value) { this.attrs[name] = value; },
 		addEventListener(type, fn) { listeners[type] = fn; },
 		fire(type, event) { listeners[type](event); },
-		closest() { return this; },
+		scrollIntoView() {},
+		focus() { focused.el = this; },
 	};
 }
 
-function setup({ saved = {}, chips = 3, boxes = 4, mins = [0, 1, 3], lines = 3 } = {}) {
-	const store = { ...saved };
-	const chipEls = Array.from({ length: chips }, (_, i) => el({ "data-i": String(i) }));
-	const verdicts = Object.fromEntries(chipEls.map((_, i) => [`verdict-${i}`, el()]));
-	const boxEls = Array.from({ length: boxes }, (_, i) => el({ "data-i": String(i) }));
-	const msgEls = mins.map((m) => el({ "data-min": String(m) }));
-	const lineEls = Array.from({ length: lines }, (_, i) => el({ text: `line ${i}` }));
-	const chipsBox = el();
-	chipsBox.querySelectorAll = () => chipEls;
-	const checksBox = el();
-	checksBox.querySelectorAll = () => boxEls;
-	const byId = {
-		chips: chipsBox,
-		checks: checksBox,
-		"verdict-empty": el(),
-		score: el(),
-		fill: el(),
-		"next-line": el(),
-		"copy-line": el({ "data-copied": "Copied!", "data-failed": "Nope", text: "Copy" }),
-		...verdicts,
-	};
+function setup({ hash = "" } = {}) {
+	const label = el({ text: "Copy link" });
+	const share = el({ "data-url": "https://example.test/", "data-copied-label": "Copied!" });
+	share.querySelector = () => label;
+	const panel = el({ "data-console": "psst" });
+	panel.hidden = true;
+	const close = el();
+	const heading = el();
+	const status = el();
+	const body = el({ tag: "BODY" });
+	focused.el = body;
+	const docListeners = {};
+	const winListeners = {};
+	const logs = [];
 	const copied = [];
+	const location = { hash, pathname: "/", search: "" };
+	const hist = { replaceState: (_s, _t, url) => { location.hash = url.includes("#") ? url.slice(url.indexOf("#")) : ""; } };
 	vm.runInNewContext(script, {
 		document: {
-			getElementById: (id) => byId[id] ?? null,
-			querySelectorAll: (sel) => (sel === ".score-msgs li" ? msgEls : sel === "#lines li" ? lineEls : []),
+			getElementById: (id) => ({ "share-button": share, junior: panel, "junior-close": close, "h-junior": heading, "share-status": status })[id] ?? null,
+			get activeElement() { return focused.el; },
+			body,
+			contains: () => true,
+			addEventListener: (type, fn) => { docListeners[type] = fn; },
 		},
-		window: {
-			localStorage: {
-				getItem: (k) => store[k] ?? null,
-				setItem: (k, v) => { store[k] = v; },
-			},
-		},
+		window: { location, addEventListener: (type, fn) => { winListeners[type] = fn; }, console: { log: (m) => logs.push(m) }, history: hist },
+		history: { replaceState: (_s, _t, url) => { location.hash = url.includes("#") ? url.slice(url.indexOf("#")) : ""; } },
+		console: { log: (m) => logs.push(m) },
 		navigator: { clipboard: { writeText: async (t) => { copied.push(t); } } },
-		Math,
-		JSON,
-		Array,
-		Number,
-		String,
 		setTimeout,
 		clearTimeout,
 	});
-	return { store, chipEls, verdicts, byId, boxEls, msgEls, lineEls, copied };
+	const type = (word, target = el({ tag: "BODY" }), mods = {}) => {
+		for (const key of word) docListeners.keydown({ key, target, ...mods });
+	};
+	return { label, share, panel, close, heading, status, logs, copied, type, location, winListeners };
 }
 
-test("picking a worry reveals its verdict and hides the empty state", () => {
-	const { chipEls, byId, store } = setup();
-	byId.chips.fire("click", { target: chipEls[1] });
-	assert.equal(byId["verdict-1"].hidden, false);
-	assert.equal(byId["verdict-0"].hidden, true);
-	assert.equal(byId["verdict-empty"].hidden, true);
-	assert.equal(chipEls[1].getAttribute("aria-pressed"), "true");
-	assert.equal(store["sowhat-picked"], "[1]");
-	byId.chips.fire("click", { target: chipEls[1] });
-	assert.equal(byId["verdict-1"].hidden, true);
-	assert.equal(byId["verdict-empty"].hidden, false);
+test("copy link puts the page URL on the clipboard and announces it", async () => {
+	const { share, label, copied, status } = setup();
+	share.fire("click");
+	await new Promise((r) => setTimeout(r, 80));
+	assert.deepEqual(copied, ["https://example.test/"]);
+	assert.equal(label.textContent, "Copied!");
+	assert.equal(status.textContent, "Copied!");
 });
 
-test("saved picks are restored, and out-of-range ones are dropped", () => {
-	const { byId } = setup({ saved: { "sowhat-picked": "[2, 9]" } });
-	assert.equal(byId["verdict-2"].hidden, false);
-	assert.equal(byId["verdict-empty"].hidden, true);
+test("the junior view is hidden by default and hinted in the console", () => {
+	const { panel, logs } = setup();
+	assert.equal(panel.hidden, true);
+	assert.ok(logs.some((m) => m.includes("psst")));
 });
 
-test("broken saved data falls back to nothing picked", () => {
-	const { byId } = setup({ saved: { "sowhat-picked": "{not json" } });
-	assert.equal(byId["verdict-empty"].hidden, false);
+test("typing junior opens the hidden view", () => {
+	const { panel, type } = setup();
+	type("jun");
+	assert.equal(panel.hidden, true);
+	type("ior");
+	assert.equal(panel.hidden, false);
 });
 
-test("the score shows the highest message whose threshold is reached", () => {
-	const { byId, boxEls, msgEls } = setup();
-	const visible = () => msgEls.findIndex((m) => !m.hidden);
-	assert.equal(byId.score.textContent, "0");
-	assert.equal(visible(), 0);
-	for (const i of [0, 2, 3]) {
-		boxEls[i].checked = true;
-		byId.checks.fire("change", { target: boxEls[i] });
-	}
-	assert.equal(byId.score.textContent, "3");
-	assert.equal(byId.fill.style.width, "75%");
-	assert.equal(visible(), 2);
-	boxEls[2].checked = false;
-	byId.checks.fire("change", { target: boxEls[2] });
-	assert.equal(byId.score.textContent, "2");
-	assert.equal(visible(), 1);
-});
-
-test("exactly one line is visible, and 'another' always changes it", () => {
-	const { byId, lineEls } = setup({ lines: 4 });
-	const current = () => lineEls.findIndex((l) => !l.hidden);
-	assert.equal(lineEls.filter((l) => !l.hidden).length, 1);
-	for (let i = 0; i < 20; i++) {
-		const before = current();
-		byId["next-line"].fire("click");
-		assert.notEqual(current(), before);
-		assert.equal(lineEls.filter((l) => !l.hidden).length, 1);
+test("typing inside a text field does not open it", () => {
+	for (const target of [el({ tag: "INPUT" }), el({ tag: "TEXTAREA" }), Object.assign(el(), { isContentEditable: true })]) {
+		const { panel, type } = setup();
+		type("junior", target);
+		assert.equal(panel.hidden, true);
 	}
 });
 
-test("copy puts the visible line on the clipboard", async () => {
-	const { byId, lineEls, copied } = setup();
-	byId["copy-line"].fire("click");
-	await new Promise((r) => setImmediate(r));
-	assert.deepEqual(copied, [lineEls.find((l) => !l.hidden).textContent]);
-	assert.equal(byId["copy-line"].textContent, "Copied!");
+test("#junior in the URL opens it, and close clears the hash", () => {
+	const { panel, close, location } = setup({ hash: "#junior" });
+	assert.equal(panel.hidden, false);
+	close.fire("click");
+	assert.equal(panel.hidden, true);
+	assert.equal(location.hash, "");
+});
+
+test("modifier keys don't count toward typing junior", () => {
+	for (const mod of ["ctrlKey", "metaKey", "altKey"]) {
+		const { panel, type } = setup();
+		type("junior", undefined, { [mod]: true });
+		assert.equal(panel.hidden, true);
+	}
+});
+
+test("opening moves focus to the panel heading, closing returns it", () => {
+	const { panel, close, heading, share, type } = setup();
+	const trigger = el({ tag: "A" });
+	focused.el = trigger;
+	type("junior");
+	assert.equal(panel.hidden, false);
+	assert.equal(focused.el, heading);
+	close.fire("click");
+	assert.equal(focused.el, trigger);
+	assert.notEqual(focused.el, share);
+});
+
+test("navigating away from #junior closes the panel", () => {
+	const { panel, location, winListeners } = setup({ hash: "#junior" });
+	assert.equal(panel.hidden, false);
+	location.hash = "";
+	winListeners.hashchange();
+	assert.equal(panel.hidden, true);
+});
+
+test("closing from a page with nothing focused falls back to the share button", () => {
+	const { close, share, type } = setup();
+	type("junior");
+	close.fire("click");
+	assert.equal(focused.el, share);
 });
