@@ -40,6 +40,15 @@ permalink: "{{ (languages | findByCode(code)).href }}index.html"
 		<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
 		<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 		<link rel="stylesheet" href="/styles.css?v={{ 'styles.css' | v }}">
+		<!-- page views, counted without cookies; the host is in the path because every site shares one GoatCounter account -->
+		<script>
+		  window.goatcounter = { path: (p) => location.host + p };
+		</script>
+		<script
+		  async
+		  data-goatcounter="https://kanywst.goatcounter.com/count"
+		  src="https://gc.zgo.at/count.js"
+		></script>
 	</head>
 	<body>
 		<!-- {{ t.juniorView.sourceHint }} -->
