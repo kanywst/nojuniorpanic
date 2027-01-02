@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="src/img/logo.png" alt="A no-entry sign over a panicking face" width="160">
-</p>
+<img src="src/img/logo.png" alt="A no-entry sign over a panicking face" width="150" align="right">
 
 # No Junior Panic
 
